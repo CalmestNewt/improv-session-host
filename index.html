@@ -126,7 +126,6 @@ body{padding-bottom:96px}
     <label class="opt"><input type="checkbox" id="nsC" checked> Reset play counts to zero</label>
     <label class="opt"><input type="checkbox" id="nsI" checked> Bring back players who sat out</label>
     <label class="opt"><input type="checkbox" id="nsT" checked> Untick every game in the set</label>
-    <label class="opt"><input type="checkbox" id="nsN"> Clear the notes</label>
     <div class="row"><button class="pri" value="go">Start new session</button><button value="cancel">Cancel</button></div>
    </form>
   </dialog>
@@ -207,10 +206,6 @@ textarea{width:100%;min-height:96px;resize:vertical}
    <div class="mut"><span class="long">Tonight's set, in order. Tick a game off and the next one takes the stage; its clock length loads into the scene clock.</span><span class="short">Tick a game off to load the next one. Drag the dots to reorder.</span></div>
    <ol class="show" id="show"></ol>
    <div class="row"><button id="nextG" class="pri">Next game</button><button id="clrDone">Clear finished</button><button id="clrAll">Empty the set</button></div>
-   <h3 style="font-size:20px;margin:22px 0 8px">Notes</h3>
-   <label for="notes" class="mut">Moments to call back, notes for the next session.</label>
-   <textarea id="notes" placeholder="Sam's 'I'm not a dentist' bit. Warm-ups ran long; cut to two."></textarea>
-   <div class="row" style="margin-top:8px"><button id="cpNotes">Copy notes and set</button><span class="mut" id="cpMsg" style="align-self:center"></span></div>
   </div>
  </div>
 </section>
@@ -423,8 +418,6 @@ $("show").addEventListener("keydown",e=>{const g=e.target.closest(".grip");if(!g
 $("nextG").onclick=()=>{const s=set.find(x=>!x.d);if(!s){if(set.length)toast("Every game in the set is done");else toast("The set is empty","Browse games",browse);return}s.d=true;saveSet();drawSet();loadClock()};
 $("clrDone").onclick=()=>{set=set.filter(s=>!s.d);saveSet();drawSet()};
 $("clrAll").onclick=()=>{if($("clrAll").dataset.sure){set=[];saveSet();drawSet();delete $("clrAll").dataset.sure;$("clrAll").textContent="Empty the set"}else{$("clrAll").dataset.sure=1;$("clrAll").textContent="Tap again to empty";setTimeout(()=>{delete $("clrAll").dataset.sure;$("clrAll").textContent="Empty the set"},2500)}};
-$("notes").value=load("notes","");$("notes").addEventListener("input",e=>save("notes",e.target.value));
-$("cpNotes").onclick=()=>{const txt="Run of show:\n"+set.map((s,i)=>`${i+1}. ${s.n}${s.d?" (done)":""}`).join("\n")+"\n\nNotes:\n"+$("notes").value;navigator.clipboard?.writeText(txt).then(()=>$("cpMsg").textContent="Copied to clipboard",()=>$("cpMsg").textContent="Couldn't copy here")};
 drawSet();
 
 /* library */
@@ -440,6 +433,7 @@ $("grid").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if
 drawF();drawLib();
 const lo=load("libOpen",null);$("libD").open=lo===null?!matchMedia("(max-width:760px)").matches:lo;
 $("libD").addEventListener("toggle",()=>save("libOpen",$("libD").open));
+try{localStorage.removeItem("imp.notes")}catch(e){}
 const typing=el=>el&&(el.tagName==="TEXTAREA"||(el.tagName==="INPUT"&&!/checkbox|radio|button|submit/.test(el.type)));
 document.addEventListener("focusin",e=>{if(typing(e.target))document.body.classList.add("typing")});
 document.addEventListener("focusout",()=>setTimeout(()=>{if(!typing(document.activeElement))document.body.classList.remove("typing")},50));
@@ -448,7 +442,7 @@ function updNow(){const who=picked.length?picked.map(esc).join(", "):teams&&team
 $("newS").onclick=()=>{const d=$("nsD");try{d.showModal()}catch(e){d.setAttribute("open","")}};
 $("nsD").addEventListener("close",()=>{if($("nsD").returnValue!=="go")return;
  if($("nsC").checked)P.forEach(p=>p.c=0);if($("nsI").checked)P.forEach(p=>p.in=true);
- if($("nsT").checked)set.forEach(x=>x.d=false);if($("nsN").checked){$("notes").value="";save("notes","")}
+ if($("nsT").checked)set.forEach(x=>x.d=false);
  picked=[];teams=null;hist=[];$("sHist").textContent="";saveP();drawP();saveSet();drawSet();outMsg(outDefault);saveNow();updNow();loadClock();toast("New session started")});
 updNow();
 booted=true;drawCats();

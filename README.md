@@ -10,12 +10,12 @@ A single-page web app for running improv sessions, rehearsals and classes.
 - **Setups that fit the game**: when a game from the run of show is on stage, the card switches to a "For [game]" setup with exactly what that game needs (Party Quirks gets a party and three guest quirks, Expert Panel a subject, Emotional Rollercoaster a relationship, a location and five emotions to call, long-form a single word) and says what to ask the audience for. Warm-ups that need nothing say so.
 - **Scene clock**: 1 to 20 minute presets or any length, +30 seconds mid-scene, a yellow warning at 30 seconds, a chime and vibration at time, and the screen kept awake while running where the browser allows it. A bar pinned to the bottom of the screen shows who's up, the suggestion and the clock whenever the main clock is scrolled away.
 - **Players**: a roster you can sit people out of, fair picks that favour whoever has played least, random team splits, and undo when removing a player.
-- **Run of show**: tonight's set list in order. Ticking a game off loads the next one's length into the clock, without interrupting a running scene. Includes session notes you can copy out with the set list.
+- **Run of show**: tonight's set list in order. Ticking a game off loads the next one's length into the clock, without interrupting a running scene.
 - **Game library**: 33 warm-ups, short-form games and long-form structures, each with rules, player count, length and a side-coaching tip. Searchable and filterable.
 
-**New session** resets play counts, sat-out players and ticked games (and optionally notes) for the next night.
+**New session** resets play counts, sat-out players and ticked games for the next night.
 
-The roster, set list, notes, current picks and settings are saved in the browser's localStorage on that device.
+The roster, set list, current picks and settings are saved in the browser's localStorage on that device.
 
 ## Install it and use it offline
 
@@ -25,7 +25,7 @@ On the live site (https://calmestnewt.github.io/improv-session-host/) the app sa
 - **Android (Chrome):** tap **Install app** in the header, or use the browser menu's **Install app**.
 - **Desktop Chrome or Edge:** tap **Install app** in the header, or the install icon in the address bar.
 
-The installed app keeps its own players, set list and notes, separate from the browser tab's.
+The installed app keeps its own players and set list, separate from the browser tab's.
 
 ## Running it
 
