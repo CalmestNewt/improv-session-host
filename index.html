@@ -157,7 +157,7 @@ summary h2{font-size:clamp(24px,2.6vw,32px)}
 </style>
 <section class="band lib">
  <details class="wrap" id="libD" open>
-  <summary><h2>Game library</h2><span class="mut">23 warm-ups, short-form games and long-form structures, each with a coaching note. Tap to open or close.</span></summary>
+  <summary><h2>Game library</h2><span class="mut">33 warm-ups, short-form games and long-form structures, each with a coaching note. Tap to open or close.</span></summary>
   <div class="libhead"><div class="filt" id="filt"></div></div>
   <div class="row" style="margin-bottom:14px"><label for="q" style="position:absolute;left:-9999px">Search games</label><input id="q" placeholder="Search games" style="flex:1;max-width:420px"></div>
   <div class="grid" id="grid"></div>
@@ -183,6 +183,9 @@ const L=[
  ["Mind Meld","Warm-up","6+ players",5,"Two players say a random word on three. The next pair tries to find the word that links them, until two people say the same word.","Celebrate the near misses."],
  ["Sound and Movement","Warm-up","6+ players",5,"One player makes a sound with a gesture, the circle copies it, then the next person changes it a little.","Bigger bodies, clearer copies."],
  ["Three Line Scenes","Warm-up","Pairs",8,"Pairs establish who, what and where in three lines, then step out.","Line one should name a relationship or place."],
+ ["Count to Twenty","Warm-up","6+ players",5,"Eyes closed, the group counts to twenty one voice at a time, with no set order. If two people speak at once, start again from one.","Slow down and listen; the group gets there when nobody rushes."],
+ ["Mirror","Warm-up","Pairs",5,"Partners face each other and one leads slow movements the other mirrors. Switch leaders, then try it with no set leader.","Slow and smooth; the goal is that an onlooker can't tell who leads."],
+ ["Gift Giving","Warm-up","Pairs or circle",5,"Hand a partner an invisible gift of any shape. They name what it is and thank you for it specifically, then give one back.","Accept the gift fully; the receiver decides what it is."],
  ["Freeze Tag","Short-form","4+ players",6,"Two players start a scene. Anyone shouts 'Freeze', taps someone out, takes their exact pose and starts a new scene.","Justify the pose; don't continue the old scene."],
  ["Party Quirks","Short-form","4 players",6,"A host throws a party. Each guest has a secret quirk from the audience; the host guesses who they are.","Guests reveal the quirk in small steps."],
  ["Questions Only","Short-form","2 + line",5,"Every line must be a question. Hesitate, repeat or make a statement and you're out; the next player jumps in.","Keep the scene about something, not just questions."],
@@ -195,10 +198,17 @@ const L=[
  ["Story, Story, Die","Short-form","4-6 players",6,"The conductor points to storytellers who carry on mid-sentence. Fumble and the audience picks how you die.","Keep the deaths quick and the story going."],
  ["New Choice","Short-form","2 players + caller",5,"A caller says 'New choice' and the last line must be replaced with a different one.","Callers should pick lines that reveal something."],
  ["Slide Show","Short-form","3-4 players",6,"A narrator presents holiday slides; players form each slide as a frozen picture and the narrator explains it.","Freeze, then let the narrator justify."],
+ ["Dubbing","Short-form","4 players",5,"Two players act the scene silently, mouthing words, while two at the side supply their voices. Swap who's dubbing halfway.","Actors commit to whatever the voices say, and the voices watch the actors' bodies."],
+ ["Helping Hands","Short-form","3-4 players",5,"One player puts their hands behind their back; a player behind them supplies the arms. The scene involves cooking, make-up or some other busy task.","The arms should be generous, and the front player justifies every gesture."],
+ ["Hitchhiker","Short-form","4 players",6,"Four seats in a car. Each new hitchhiker brings a strong quirk, and everyone in the car catches it. The driver leaves to make room.","Make each quirk clear in the first line so the others can copy it."],
+ ["Lines from a Hat","Short-form","2-3 players",5,"The audience writes lines on slips before the show. Players pull one out at random during the scene and must justify it.","Read the line as if it's the most natural thing to say."],
+ ["Space Jump","Short-form","5 players",8,"One player starts a scene. On 'Jump', a new player enters a brand-new scene. After five scenes, rewind them in reverse, each player leaving in turn.","Remember each scene's last line so you can pick it back up."],
+ ["Last Letter","Short-form","2 players",4,"Each line must start with the last letter of your partner's previous line. Mistakes get a buzz and a quick restart.","Keep the story going, not just the wordplay."],
  ["Montage","Long-form","5+ players",20,"Scenes inspired by one suggestion, linked by theme. Edit with sweeps or tag-outs.","Edit on a laugh or a strong reveal."],
  ["La Ronde","Long-form","5+ players",15,"Two-person scenes in a chain: A and B, then B and C, then C and D, until the last player meets A.","Each new pair shifts the relationship."],
  ["Harold","Long-form","6-8 players",30,"Opening, three beats of three scenes with group games between them; threads connect in the third beat.","Return to characters; let the third beat pay off."],
- ["Monoscene","Long-form","4-8 players",20,"One continuous scene in one place and time, with no edits.","Players enter with a clear reason to be there."]
+ ["Monoscene","Long-form","4-8 players",20,"One continuous scene in one place and time, with no edits.","Players enter with a clear reason to be there."],
+ ["Armando","Long-form","5-8 players",25,"A monologist tells a true story inspired by the suggestion. The cast plays scenes drawn from it, and the monologist returns with new stories between runs.","Pull ideas from the story's details, not a retelling of it."]
 ];
 const types=["All","Warm-up","Short-form","Long-form"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
