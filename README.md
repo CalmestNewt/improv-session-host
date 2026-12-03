@@ -7,6 +7,7 @@ A single-page web app for running improv sessions, rehearsals and classes.
 ## Features
 
 - **Suggestions**: random locations, relationships, occupations, objects, emotions, first lines and genres (every item comes up once before any repeat), a one-tap full scene setup, and a field to show the audience's own suggestion.
+- **Setups that fit the game**: when a game from the run of show is on stage, the card switches to a "For [game]" setup with exactly what that game needs (Party Quirks gets a party and three guest quirks, Expert Panel a subject, Emotional Rollercoaster a relationship, a location and five emotions to call, long-form a single word) and says what to ask the audience for. Warm-ups that need nothing say so.
 - **Scene clock**: 1 to 20 minute presets or any length, +30 seconds mid-scene, a yellow warning at 30 seconds, a chime and vibration at time, and the screen kept awake while running where the browser allows it. A bar pinned to the bottom of the screen shows who's up, the suggestion and the clock whenever the main clock is scrolled away.
 - **Players**: a roster you can sit people out of, fair picks that favour whoever has played least, random team splits, and undo when removing a player.
 - **Run of show**: tonight's set list in order. Ticking a game off loads the next one's length into the clock, without interrupting a running scene. Includes session notes you can copy out with the set list.
