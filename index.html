@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2a0a12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Yes, Anderer">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Yes, Anderer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;700&display=swap">
@@ -64,6 +72,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .own{display:flex;gap:8px}.own input{flex:1;background:#fff;color:#1a1218;border-color:#d8c8c2}.own input::placeholder{color:#7a6c72}
 .own button{background:#fff;color:#1a1218;border-color:#bfaea8}
 .topr{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.hbtn{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .topr button{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.35)}
 .cust{align-items:center;color:#e5c9cf;font-size:15px}.cust label{margin-right:4px}
 .cust input{width:6.5em;background:#2a1419;color:#fff;border-color:#4b2630}.cust input::placeholder{color:#c9aab2}
@@ -82,6 +91,9 @@ dialog .row{margin-top:14px}
 .clock button{background:#2a1419;color:#fff;border-color:#4b2630;flex:1 1 auto}
 .clock button.pri{background:var(--blue);border-color:var(--blue)}
 .clock button[aria-pressed=true]{border-color:var(--spot);color:var(--spot)}
+.hintrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.clock .snd{flex:none;display:inline-flex;align-items:center;gap:8px;border-color:#4b2630;color:#fff;background:#2a1419;white-space:nowrap}
+.clock .snd .x{display:none}.clock .snd.off{color:#ff9aa9;border-color:#6d2a38}.clock .snd.off .w{display:none}.clock .snd.off .x{display:inline}
 @media(max-width:760px){.deck{grid-template-columns:minmax(0,1fr)}.stage{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,240,200,.25),transparent 70%),#2a0a12}.sug{min-height:0;padding:16px;gap:12px}.sug .big{height:108px}.cats{gap:6px}.cats button{padding:6px 12px}.acts button{flex:1 1 auto}.top p{display:none}.top{align-items:flex-start;flex-wrap:nowrap}}
 body{padding-bottom:96px}
 .mbar{display:flex;flex-wrap:wrap;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:8px 12px;align-items:center;padding:10px max(16px,calc((100% - 1240px)/2)) calc(10px + env(safe-area-inset-bottom,0px));background:#140a0e;color:#fff;border-top:2px solid #3a1c24;transition:transform .2s}
@@ -101,7 +113,7 @@ body{padding-bottom:96px}
 </style>
 <section class="band stage">
  <div class="wrap">
-  <div class="top"><div><h1>Yes, Anderer</h1><div class="sub">Improv session host</div></div><div class="topr"><p>Get suggestions, run the clock, pick who goes up, keep the night moving.</p><button id="newS">New session</button></div></div>
+  <div class="top"><div><h1>Yes, Anderer</h1><div class="sub">Improv session host</div></div><div class="topr"><p>Get suggestions, run the clock, pick who goes up, keep the night moving.</p><div class="hbtn"><button id="inst" hidden>Install app</button><button id="newS">New session</button></div></div></div>
   <dialog id="nsD" aria-labelledby="nsH">
    <form method="dialog" id="nsF">
     <h2 id="nsH">Start a new session</h2>
@@ -127,8 +139,8 @@ body{padding-bottom:96px}
     <div class="bar"><i id="tBar"></i></div>
     <div class="row" id="tPre"></div>
     <form class="row cust" id="tCust" novalidate><label for="tMin">Other length</label><input id="tMin" type="number" min="0.5" max="99" step="0.5" inputmode="decimal" placeholder="min"><button>Set</button></form>
-    <div class="row"><button class="pri" id="tGo">Start</button><button id="tAdd" aria-label="Add 30 seconds">+30s</button><button id="tReset">Reset</button><button id="tSnd" aria-pressed="true">Sound on</button></div>
-    <div class="mut" style="color:#c9aab2">Flashes yellow at 30 seconds, rings at time.<span class="kbd"> Space starts or pauses.</span></div>
+    <div class="row"><button class="pri" id="tGo">Start</button><button id="tAdd" aria-label="Add 30 seconds">+30s</button><button id="tReset">Reset</button></div>
+    <div class="hintrow"><div class="mut" style="color:#c9aab2">Flashes yellow at 30 seconds, rings at time.<span class="kbd"> Space starts or pauses.</span></div><button id="tSnd" class="snd" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke-width="1.5"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg><span id="tSndT">Sound on</span></button></div>
    </div>
   </div>
  </div>
@@ -146,7 +158,7 @@ body{padding-bottom:96px}
 .chip.picked{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
 .chip .nm{border:0;background:none;border-radius:999px;min-height:48px;padding:6px 16px;display:inline-flex;gap:8px;align-items:center}
 .chip .nm b{font-weight:500}.chip small{color:var(--mut);font-variant-numeric:tabular-nums;font-size:13px}
-.chip .x{border:0;border-left:1.5px solid var(--line);border-radius:0 999px 999px 0;min-height:48px;padding:0 14px;background:none;color:var(--red)}
+.chip .x{border:0;border-left:1.5px solid var(--line);border-radius:0 999px 999px 0;min-height:48px;min-width:52px;padding:0 18px;background:none;color:var(--red);font-size:17px}
 .chips.edit .chip{border-color:var(--red)}
 .add{display:flex;gap:8px;margin-bottom:6px}.add input{flex:1}
 .out{border-radius:14px;padding:16px;background:color-mix(in srgb,var(--blue) 9%,var(--bg));border:1.5px solid color-mix(in srgb,var(--blue) 40%,var(--line));margin-top:14px;min-height:72px}
@@ -309,7 +321,7 @@ let len=180,left=180,pend=0,run=false,tick=null,snd=load("snd",true),last=0,ac=n
 const pres=[1,2,3,5,10,20];
 const fmt=s=>{const a=Math.abs(Math.round(s));return(s<0?"-":"")+Math.floor(a/60)+":"+String(a%60).padStart(2,"0")};
 const drawPre=()=>{$("tPre").innerHTML=pres.map(m=>`<button data-m="${m}" aria-pressed="${len===m*60}">${m} min</button>`).join("")};
-const paint=()=>{const t=$("tTime"),st=left<=0?" over":left<=30?" warn":"";t.textContent=fmt(left);t.className="time"+st;$("mTime").textContent=fmt(left);$("mTime").className="mt"+st;$("mGo").textContent=run?"Pause":"Start";$("tBar").style.width=Math.max(0,left/len*100)+"%";$("tState").textContent=run?(left<=0?"Over time":"Running"):(left===len?"Ready":"Paused");$("tGo").textContent=run?"Pause":"Start";$("tSnd").textContent=snd?"Sound on":"Sound off";$("tSnd").setAttribute("aria-pressed",snd)};
+const paint=()=>{const t=$("tTime"),st=left<=0?" over":left<=30?" warn":"";t.textContent=fmt(left);t.className="time"+st;$("mTime").textContent=fmt(left);$("mTime").className="mt"+st;$("mGo").textContent=run?"Pause":"Start";$("tBar").style.width=Math.max(0,left/len*100)+"%";$("tState").textContent=run?(left<=0?"Over time":"Running"):(left===len?"Ready":"Paused");$("tGo").textContent=run?"Pause":"Start";$("tSnd").setAttribute("aria-pressed",snd);$("tSnd").setAttribute("aria-label",snd?"Sound on. Tap to mute":"Sound muted. Tap to turn on");$("tSndT").textContent=snd?"Sound on":"Muted";$("tSnd").classList.toggle("off",!snd)};
 const beep=(f,d)=>{if(!snd||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch(e){}};
 const step=()=>{const now=Date.now();left-=(now-last)/1000;last=now;if(left<=30&&!warned&&left>0){warned=true;beep(660,.25)}if(left<=0&&run&&!tick.rang){tick.rang=true;try{navigator.vibrate?.([300,150,300,150,600])}catch(e){}beep(880,.4);setTimeout(()=>beep(880,.4),450);setTimeout(()=>beep(1175,.7),900)}paint()};
 let wl=null;
@@ -398,6 +410,15 @@ $("nsD").addEventListener("close",()=>{if($("nsD").returnValue!=="go")return;
  if($("nsT").checked)set.forEach(x=>x.d=false);if($("nsN").checked){$("notes").value="";save("notes","")}
  picked=[];teams=null;hist=[];$("sHist").textContent="";saveP();drawP();saveSet();drawSet();outMsg(outDefault);saveNow();updNow();loadClock();toast("New session started")});
 updNow();
+/* install and offline */
+let deferred=null,swOK=false;
+const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const showInst=()=>{$("inst").hidden=standalone()||!(deferred||(ios&&swOK))};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;showInst()});
+addEventListener("appinstalled",()=>{deferred=null;showInst();toast("Installed. Open Yes, Anderer from your home screen.")});
+$("inst").onclick=()=>{if(deferred){const d=deferred;deferred=null;d.prompt();Promise.resolve(d.userChoice).catch(()=>{}).then(showInst)}else if(ios)toast("In Safari, tap Share, then Add to Home Screen")};
+try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").then(r=>{swOK=true;showInst();const w=r.installing;if(w&&!had)w.addEventListener("statechange",()=>{if(w.state==="activated")toast("Saved for offline use")})}).catch(()=>{})}}catch(e){}
 }
 </script>
 </body>

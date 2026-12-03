@@ -1,0 +1,18 @@
+{
+  "name": "Yes, Anderer: Improv session host",
+  "short_name": "Yes, Anderer",
+  "description": "Run improv sessions: suggestions, a scene clock, fair player picks, a run of show and a game library.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2a0a12",
+  "theme_color": "#2a0a12",
+  "categories": ["entertainment", "education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
