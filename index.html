@@ -58,7 +58,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .clock button{background:#2a1419;color:#fff;border-color:#4b2630;flex:1 1 auto}
 .clock button.pri{background:var(--blue);border-color:var(--blue)}
 .clock button[aria-pressed=true]{border-color:var(--spot);color:var(--spot)}
-@media(max-width:760px){.deck{grid-template-columns:minmax(0,1fr)}.stage{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,240,200,.25),transparent 70%),#2a0a12}.sug{min-height:0;padding:18px}.sug .big{min-height:2.3em}.cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}.cats::-webkit-scrollbar{display:none}.cats button{flex:none}.top p{display:none}}
+@media(max-width:760px){.deck{grid-template-columns:minmax(0,1fr)}.stage{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,240,200,.25),transparent 70%),#2a0a12}.sug{min-height:0;padding:18px}.sug .big{min-height:2.3em}.cats{gap:6px}.cats button{padding:6px 11px}.top p{display:none}}
 .mbar{display:none}
 @media(max-width:760px){body{padding-bottom:84px}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:8px;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#140a0e;color:#fff;border-top:2px solid #3a1c24;transition:transform .2s}.mbar.hide{transform:translateY(110%)}.mbar .mt{font-family:"Alfa Slab One",Georgia,serif;font-size:32px;line-height:1;font-variant-numeric:tabular-nums;color:var(--spot);flex:1;white-space:nowrap}.mbar .mt.warn{color:#ffcf3f}.mbar .mt.over{color:#ff6b7d}.mbar button{background:#2a1419;color:#fff;border-color:#4b2630}.mbar button.pri{background:var(--blue);border-color:var(--blue);min-width:84px}}
 </style>
@@ -245,8 +245,8 @@ const toggle=()=>{if(!ac){try{ac=new(window.AudioContext||window.webkitAudioCont
 const setLen=s=>{len=s;left=s;warned=false;if(run){clearInterval(tick);run=false;wake(false)}drawPre();paint()};
 $("tGo").onclick=toggle;$("tReset").onclick=()=>setLen(len);
 $("mGo").onclick=toggle;$("mReset").onclick=()=>setLen(len);
-const clockIO=new IntersectionObserver(es=>{for(const e of es)$("mbar").classList.toggle("hide",e.isIntersecting)},{threshold:.35});
-clockIO.observe(document.querySelector(".clock"));
+const clockIO=new IntersectionObserver(es=>{for(const e of es)$("mbar").classList.toggle("hide",e.isIntersecting)},{threshold:1});
+clockIO.observe($("tGo").parentElement);
 $("tSnd").onclick=()=>{snd=!snd;save("snd",snd);paint()};
 $("tPre").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLen(b.dataset.m*60)});
 document.addEventListener("keydown",e=>{if(e.code==="Space"&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();toggle()}});
