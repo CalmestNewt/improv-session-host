@@ -41,14 +41,19 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .top .sub{color:#f3d9de;font-size:clamp(17px,1.8vw,20px);font-weight:500;margin-top:6px}
 .deck{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;padding-bottom:26px}
 .sug{background:var(--spot);color:#1a1218;border-radius:16px;padding:22px 24px;box-shadow:0 14px 0 -6px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:14px;min-height:320px}
-.sug .cat{font-weight:700;color:var(--red);font-size:15px}
-.sug .big{font-family:"Alfa Slab One",Georgia,serif;font-size:clamp(28px,4.2vw,50px);line-height:1.08;flex:1;display:flex;align-items:center;text-wrap:balance}
-.sug .big.pop{animation:pop .35s ease-out}
+.sug .big{height:clamp(120px,13vw,170px);overflow:hidden;display:flex;align-items:center}
+.sug #sTxt{display:block;width:100%;font-family:"Alfa Slab One",Georgia,serif;font-size:clamp(28px,4.2vw,50px);line-height:1.08;text-wrap:balance}
+.sug .cat{display:block;font:700 15px/1.4 "Work Sans",system-ui,sans-serif;color:var(--red);margin-bottom:4px}
+.sug .cat:empty{display:none}
+.sug .big.pop #sTxt{animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.94);opacity:.2}to{transform:none;opacity:1}}
 .cats{display:flex;flex-wrap:wrap;gap:8px}
-.cats button{background:#fff;color:#1a1218;border-color:#e6d6d0;font-size:15px;padding:6px 12px}
+.cats button{background:#fff;color:#1a1218;border-color:#e6d6d0;font-size:15px;padding:6px 14px;border-radius:999px}
 .cats button[aria-pressed=true]{background:#1a1218;color:#fff;border-color:#1a1218}
-.hist{font-size:14px;color:#6b5d63;margin:0}
+.sug .row button:not(.pri){background:#fff;color:#1a1218;border-color:#bfaea8}
+.sug .row button:not(.pri):hover{border-color:#1a1218}
+.hist{font-size:14px;color:#6b5d63;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(hover:none){.kbd{display:none}}
 .clock{background:#140a0e;border:2px solid #3a1c24;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
 .clock .lbl{display:flex;justify-content:space-between;color:#e5c9cf;font-size:15px}
 .time{font-family:"Alfa Slab One",Georgia,serif;font-size:clamp(56px,8vw,92px);line-height:1;text-align:center;font-variant-numeric:tabular-nums;color:var(--spot);text-shadow:0 0 18px rgba(255,220,150,.35)}
@@ -58,17 +63,20 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .clock button{background:#2a1419;color:#fff;border-color:#4b2630;flex:1 1 auto}
 .clock button.pri{background:var(--blue);border-color:var(--blue)}
 .clock button[aria-pressed=true]{border-color:var(--spot);color:var(--spot)}
-@media(max-width:760px){.deck{grid-template-columns:minmax(0,1fr)}.stage{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,240,200,.25),transparent 70%),#2a0a12}.sug{min-height:0;padding:18px}.sug .big{min-height:2.3em}.cats{gap:6px}.cats button{padding:6px 11px}.top p{display:none}}
+@media(max-width:760px){.deck{grid-template-columns:minmax(0,1fr)}.stage{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,240,200,.25),transparent 70%),#2a0a12}.sug{min-height:0;padding:18px}.sug .big{height:128px}.cats{gap:6px}.cats button{padding:6px 12px}.top p{display:none}}
 .mbar{display:none}
-@media(max-width:760px){body{padding-bottom:84px}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:8px;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#140a0e;color:#fff;border-top:2px solid #3a1c24;transition:transform .2s}.mbar.hide{transform:translateY(110%)}.mbar .mt{font-family:"Alfa Slab One",Georgia,serif;font-size:32px;line-height:1;font-variant-numeric:tabular-nums;color:var(--spot);flex:1;white-space:nowrap}.mbar .mt.warn{color:#ffcf3f}.mbar .mt.over{color:#ff6b7d}.mbar button{background:#2a1419;color:#fff;border-color:#4b2630}.mbar button.pri{background:var(--blue);border-color:var(--blue);min-width:84px}}
+.toast{position:fixed;left:50%;bottom:20px;z-index:30;transform:translateX(-50%);width:min(560px,calc(100% - 32px));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:12px;background:#1a1218;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3);font-size:15px}
+.toast[hidden]{display:none}.toast span{flex:1}
+.toast button{background:transparent;color:#9ec0ff;border-color:#3a3340;font-weight:700;flex:none}
+.np{display:none}
+@media(max-width:760px){body{padding-bottom:150px}.np{display:flex;width:100%;align-items:center;gap:10px}.np span{flex:1;font-size:15px;line-height:1.3;color:#f3d9de;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.np b{color:#fff}.mbar{display:flex;flex-wrap:wrap;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:8px;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#140a0e;color:#fff;border-top:2px solid #3a1c24;transition:transform .2s}.mbar.hide{transform:translateY(110%)}.mbar .mt{font-family:"Alfa Slab One",Georgia,serif;font-size:32px;line-height:1;font-variant-numeric:tabular-nums;color:var(--spot);flex:1;white-space:nowrap}.mbar .mt.warn{color:#ffcf3f}.mbar .mt.over{color:#ff6b7d}.mbar button{background:#2a1419;color:#fff;border-color:#4b2630}.mbar button.pri{background:var(--blue);border-color:var(--blue);min-width:84px}}
 </style>
 <section class="band stage">
  <div class="wrap">
   <div class="top"><div><h1>Yes, Anderer</h1><div class="sub">Improv session host</div></div><p>Get suggestions, run the clock, pick who goes up, keep the night moving.</p></div>
   <div class="deck">
    <div class="sug" aria-live="polite">
-    <div class="cat" id="sCat">Location</div>
-    <div class="big" id="sBig">A laundromat at 3 a.m.</div>
+    <div class="big" id="sBig"><span id="sTxt"><span class="cat" id="sCat"></span><span id="sMain">A laundromat at 3 a.m.</span></span></div>
     <div class="cats" id="cats"></div>
     <div class="row"><button class="pri" id="sGo">New suggestion</button><button id="sCombo">Full scene setup</button><button id="sCopy">Copy</button></div>
     <p class="hist" id="sHist">Earlier: a retired astronaut · jealousy</p>
@@ -79,12 +87,14 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
     <div class="bar"><i id="tBar"></i></div>
     <div class="row" id="tPre"></div>
     <div class="row"><button class="pri" id="tGo">Start</button><button id="tReset">Reset</button><button id="tSnd" aria-pressed="true">Sound on</button></div>
-    <div class="mut" style="color:#c9aab2">Flashes yellow at 30 seconds, rings at time. Space starts or pauses.</div>
+    <div class="mut" style="color:#c9aab2">Flashes yellow at 30 seconds, rings at time.<span class="kbd"> Space starts or pauses.</span></div>
    </div>
   </div>
  </div>
 </section>
-<div class="mbar hide" id="mbar" aria-label="Scene clock controls"><span class="mt" id="mTime">3:00</span><button id="mReset">Reset</button><button class="pri" id="mGo">Start</button></div>
+<div class="mbar hide" id="mbar" aria-label="Now playing and scene clock"><div class="np"><span id="mNow"></span><button id="mSug">New idea</button></div><span class="mt" id="mTime">3:00</span><button id="mReset">Reset</button><button class="pri" id="mGo">Start</button></div>
+
+<div class="toast" id="toast" role="status" hidden><span id="toastT"></span><button id="toastB"></button></div>
 
 <style>
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,40px)}
@@ -102,12 +112,18 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .out h3{font-size:20px;margin-bottom:4px}
 .teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px}
 ol.show{list-style:none;padding:0;margin:14px 0;display:flex;flex-direction:column;gap:8px}
-.show li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+.show li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 8px 4px 4px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
 .show li.now{border-color:var(--red);box-shadow:inset 5px 0 0 var(--red)}
 .show li.done .nm{text-decoration:line-through;color:var(--mut)}
-.show .nm{font-weight:700}.show .meta{font-size:14px;color:var(--mut)}
-.show .ck{width:26px;height:26px;accent-color:var(--red)}
-.show .act{display:flex;gap:4px}.show .act button{min-height:44px;min-width:44px;padding:4px 10px;font-size:14px}
+.show .tick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:8px 4px 8px 10px;min-height:52px;cursor:pointer;border-radius:10px}
+.show .tick:hover .nm{text-decoration:underline}
+.show .nm{display:block;font-weight:700}.show .meta{display:block;font-size:14px;color:var(--mut)}
+.nw{white-space:nowrap}
+.show .ck{width:26px;height:26px;margin:0;accent-color:var(--red);cursor:pointer}
+.show .act{display:flex;gap:4px}.show .act button{min-height:44px;min-width:44px;padding:4px 8px;font-size:15px}
+.show .act button:disabled{opacity:.3;cursor:default}
+.short{display:none}
+@media(max-width:600px){.long{display:none}.short{display:inline}.show .act{display:grid;grid-template-columns:44px 44px;grid-template-rows:44px 44px;gap:4px}.show .act [data-up]{grid-area:1/1}.show .act [data-dn]{grid-area:2/1}.show .act [data-rm]{grid-area:1/2/3/3;align-self:center}.show .tick{gap:10px;padding-left:8px}}
 .empty{color:var(--mut);padding:14px;border:1.5px dashed var(--line);border-radius:12px}
 textarea{width:100%;min-height:96px;resize:vertical}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
@@ -116,15 +132,15 @@ textarea{width:100%;min-height:96px;resize:vertical}
  <div class="wrap two">
   <div class="panel">
    <h2>Players</h2>
-   <div class="mut">Add the people in the room, then tap a name to sit them out. Picks favour whoever has played least tonight.</div>
+   <div class="mut"><span class="long">Add the people in the room, then tap a name to sit them out. Picks favour whoever has played least tonight.</span><span class="short">Tap a name to sit someone out.</span></div>
    <div class="chips" id="chips"></div>
    <form class="add" id="addF"><label for="addN" class="mut" style="position:absolute;left:-9999px">Add player</label><input id="addN" placeholder="Add a player" autocomplete="off"><button>Add</button><button type="button" id="editP" aria-pressed="false">Edit list</button></form>
    <div class="row" style="margin-top:12px"><button class="pri" data-pick="2">Pick 2</button><button data-pick="3">Pick 3</button><button data-pick="4">Pick 4</button><button id="split">Split into teams</button><select id="nTeams" aria-label="Number of teams"><option>2</option><option>3</option><option>4</option></select></div>
    <div class="out" id="out"><h3>Up next</h3><div class="mut">Pick players or split teams and they show here.</div></div>
   </div>
   <div class="panel">
-   <h2>Run of show</h2>
-   <div class="mut">Tonight's set, in order. Tick a game off and the next one takes the stage; its clock length loads into the scene clock.</div>
+   <h2 id="rosH" style="scroll-margin-top:16px">Run of show</h2>
+   <div class="mut"><span class="long">Tonight's set, in order. Tick a game off and the next one takes the stage; its clock length loads into the scene clock.</span><span class="short">Tick a game off to load the next one.</span></div>
    <ol class="show" id="show"></ol>
    <div class="row"><button id="nextG" class="pri">Next game</button><button id="clrDone">Clear finished</button><button id="clrAll">Empty the set</button></div>
    <h3 style="font-size:20px;margin:22px 0 8px">Notes</h3>
@@ -221,14 +237,19 @@ const save=(k,v)=>{try{localStorage.setItem("imp."+k,JSON.stringify(v))}catch(e)
 let cat=load("cat","Location"),hist=[],cur="A laundromat at 3 a.m.";
 const catKeys=["Anything",...Object.keys(S)];
 const drawCats=()=>{$("cats").innerHTML=catKeys.map(k=>`<button aria-pressed="${k===cat}" data-c="${esc(k)}">${esc(k)}</button>`).join("")};
-const show=(c,t)=>{if(cur)hist.unshift(cur);hist=hist.slice(0,4);cur=t;$("sCat").textContent=c;const b=$("sBig");b.textContent=t;b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");$("sHist").textContent=hist.length?"Earlier: "+hist.join(" · "):""};
+const fit=()=>{const b=$("sBig"),t=$("sTxt");t.style.fontSize="";let fs=parseFloat(getComputedStyle(t).fontSize);while(t.offsetHeight>b.clientHeight&&fs>16){fs-=2;t.style.fontSize=fs+"px"}};
+const fitRO=new ResizeObserver(()=>fit());fitRO.observe($("sBig"));
+const catLabel=c=>(cat==="Anything"||c==="Full scene setup")?c:"";
+const show=(c,t)=>{if(cur)hist.unshift(cur);hist=hist.slice(0,4);cur=t;$("sCat").textContent=catLabel(c);$("sMain").textContent=t;fit();const b=$("sBig");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");$("sHist").textContent=hist.length?"Earlier: "+hist.join(" · "):"";updNow()};
+let tt=null;
+const toast=(msg,label,fn)=>{const el=$("toast"),b=$("toastB"),mb=$("mbar");$("toastT").textContent=msg;b.textContent=label||"";b.hidden=!label;b.onclick=()=>{el.hidden=true;if(fn)fn()};el.style.bottom=(getComputedStyle(mb).display!=="none"&&!mb.classList.contains("hide")?mb.offsetHeight+12:20)+"px";el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{el.hidden=true},6000)};
 const newSug=()=>{const c=cat==="Anything"?rnd(Object.keys(S)):cat;let t;do{t=rnd(S[c])}while(t===cur&&S[c].length>1);show(c,t)};
 $("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;save("cat",cat);drawCats();newSug()});
-$("sGo").onclick=newSug;
+$("sGo").onclick=newSug;$("mSug").onclick=newSug;
 $("sCombo").onclick=()=>show("Full scene setup",`${rnd(S.Relationship)} at ${rnd(S.Location).replace(/^A /,"a ").replace(/^An /,"an ").replace(/^The /,"the ")}, with ${rnd(S.Object).replace(/^A /,"a ").replace(/^An /,"an ")}`);
 $("sCopy").onclick=()=>{navigator.clipboard?.writeText(cur).then(()=>flash("sCopy","Copied"),()=>flash("sCopy","Can't copy"))};
 const flash=(id,t)=>{const b=$(id),o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1200)};
-drawCats();
+drawCats();$("sCat").textContent=cat==="Anything"?"Location":"";fit();
 
 /* timer */
 let len=180,left=180,run=false,tick=null,snd=load("snd",true),last=0,ac=null,warned=false;
@@ -265,22 +286,26 @@ $("addF").addEventListener("submit",e=>{e.preventDefault();const v=$("addN").val
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const outMsg=h=>{$("out").innerHTML=h};
 document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{const n=+b.dataset.pick,av=P.filter(p=>p.in);if(av.length<n){outMsg(`<h3>Not enough players</h3><div class="mut">Need ${n}, only ${av.length} in. Bring someone back or add a player.</div>`);return}
- const pick=shuf(av).sort((a,b)=>a.c-b.c).slice(0,n);pick.forEach(p=>p.c++);picked=pick.map(p=>p.n);saveP();drawP();
+ const pick=shuf(av).sort((a,b)=>a.c-b.c).slice(0,n);pick.forEach(p=>p.c++);picked=pick.map(p=>p.n);saveP();drawP();updNow();
  outMsg(`<h3>${picked.map(esc).join(", ")}</h3><div class="mut">Up for the next scene. Counts updated; tap Reset counts to start the night over.</div><div class="row" style="margin-top:10px"><button id="rc">Reset counts</button></div>`)});
 $("split").onclick=()=>{const k=+$("nTeams").value,av=shuf(P.filter(p=>p.in));if(av.length<k){outMsg(`<h3>Not enough players</h3><div class="mut">Need at least ${k}.</div>`);return}
- const T=Array.from({length:k},()=>[]);av.forEach((p,i)=>T[i%k].push(p.n));picked=[];drawP();
+ const T=Array.from({length:k},()=>[]);av.forEach((p,i)=>T[i%k].push(p.n));picked=[];drawP();updNow();
  outMsg(`<h3>${k} teams</h3><div class="teams">${T.map((t,i)=>`<div><b>Team ${i+1}</b><div>${t.map(esc).join(", ")}</div></div>`).join("")}</div>`)};
-$("out").addEventListener("click",e=>{if(e.target.id==="undo"&&gone){P.splice(Math.min(gone.i,P.length),0,gone.p);saveP();drawP();outMsg(`<h3>${esc(gone.p.n)} is back</h3>`);gone=null;return}if(e.target.id==="rc"){P.forEach(p=>p.c=0);picked=[];saveP();drawP();outMsg(`<h3>Counts reset</h3><div class="mut">Everyone starts at zero.</div>`)}});
+$("out").addEventListener("click",e=>{if(e.target.id==="undo"&&gone){P.splice(Math.min(gone.i,P.length),0,gone.p);saveP();drawP();outMsg(`<h3>${esc(gone.p.n)} is back</h3>`);gone=null;return}if(e.target.id==="rc"){P.forEach(p=>p.c=0);picked=[];saveP();drawP();updNow();outMsg(`<h3>Counts reset</h3><div class="mut">Everyone starts at zero.</div>`)}});
 drawP();
 
 /* run of show */
 const byName=n=>L.find(g=>g[0]===n);
 let set=load("set",[{n:"Zip Zap Zop",d:true},{n:"Word at a Time",d:false},{n:"Freeze Tag",d:false},{n:"Party Quirks",d:false},{n:"Montage",d:false}]);
 const saveSet=()=>save("set",set);
-const drawSet=()=>{const now=set.findIndex(s=>!s.d);$("show").innerHTML=set.length?set.map((s,i)=>{const g=byName(s.n)||[s.n,"","",5];return`<li class="${s.d?"done":""}${i===now?" now":""}"><input type="checkbox" class="ck" id="ck${i}" data-ck="${i}" ${s.d?"checked":""} aria-label="Done: ${esc(g[0])}"><div><div class="nm">${esc(g[0])}</div><div class="meta">${esc(g[1])} · ${esc(g[2])} · ${g[3]} min${i===now?" · on stage":""}</div></div><div class="act"><button data-up="${i}" aria-label="Move up">↑</button><button data-rm="${i}" aria-label="Remove">✕</button></div></li>`}).join(""):`<li class="empty" style="display:block">The set is empty. Add games from the library below.</li>`};
+const drawSet=()=>{const now=set.findIndex(s=>!s.d);$("show").innerHTML=set.length?set.map((s,i)=>{const g=byName(s.n)||[s.n,"","",5];return`<li class="${s.d?"done":""}${i===now?" now":""}"><label class="tick"><input type="checkbox" class="ck" id="ck${i}" data-ck="${i}" ${s.d?"checked":""}><span><span class="nm">${esc(g[0])}</span><span class="meta">${esc(g[1])} · <span class="nw">${esc(g[2])}</span> · <span class="nw">${g[3]} min</span>${i===now?` · <span class="nw">on stage</span>`:""}</span></span></label><div class="act"><button data-up="${i}" aria-label="Move ${esc(g[0])} up" ${i===0?"disabled":""}>↑</button><button data-dn="${i}" aria-label="Move ${esc(g[0])} down" ${i===set.length-1?"disabled":""}>↓</button><button data-rm="${i}" aria-label="Remove ${esc(g[0])}">✕</button></div></li>`}).join(""):`<li class="empty" style="display:block">The set is empty. Add games from the library below.</li>`};
 const loadClock=()=>{const s=set.find(x=>!x.d);const g=s&&byName(s.n);if(g)setLen(g[3]*60)};
 $("show").addEventListener("change",e=>{const i=e.target.dataset.ck;if(i!=null){set[i].d=e.target.checked;saveSet();drawSet();loadClock()}});
-$("show").addEventListener("click",e=>{const u=e.target.closest("[data-up]"),r=e.target.closest("[data-rm]");if(u&&+u.dataset.up>0){const i=+u.dataset.up;[set[i-1],set[i]]=[set[i],set[i-1]]}if(r)set.splice(+r.dataset.rm,1);if(u||r){saveSet();drawSet()}});
+$("show").addEventListener("click",e=>{const u=e.target.closest("[data-up]"),d=e.target.closest("[data-dn]"),r=e.target.closest("[data-rm]");
+ if(u&&+u.dataset.up>0){const i=+u.dataset.up;[set[i-1],set[i]]=[set[i],set[i-1]]}
+ if(d&&+d.dataset.dn<set.length-1){const i=+d.dataset.dn;[set[i+1],set[i]]=[set[i],set[i+1]]}
+ if(r){const i=+r.dataset.rm,s=set[i];set.splice(i,1);toast(`Removed ${s.n}`,"Undo",()=>{set.splice(Math.min(i,set.length),0,s);saveSet();drawSet()})}
+ if(u||d||r){saveSet();drawSet()}});
 $("nextG").onclick=()=>{const s=set.find(x=>!x.d);if(s)s.d=true;saveSet();drawSet();loadClock()};
 $("clrDone").onclick=()=>{set=set.filter(s=>!s.d);saveSet();drawSet()};
 $("clrAll").onclick=()=>{if($("clrAll").dataset.sure){set=[];saveSet();drawSet();delete $("clrAll").dataset.sure;$("clrAll").textContent="Empty the set"}else{$("clrAll").dataset.sure=1;$("clrAll").textContent="Tap again to empty";setTimeout(()=>{delete $("clrAll").dataset.sure;$("clrAll").textContent="Empty the set"},2500)}};
@@ -295,10 +320,12 @@ const drawLib=()=>{const q=$("q").value.trim().toLowerCase();const list=L.filter
  $("grid").innerHTML=list.length?list.map(g=>`<article class="g"><h3>${esc(g[0])}</h3><div class="tags"><span class="t">${esc(g[1])}</span><span>${esc(g[2])}</span><span>${g[3]} min</span></div><p>${esc(g[4])}</p><p class="tip">Coach: ${esc(g[5])}</p><button data-add="${esc(g[0])}">Add to set</button></article>`).join(""):`<div class="empty">No games match “${esc(q)}”.</div>`};
 $("filt").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ft=b.dataset.f;save("ft",ft);drawF();drawLib()}});
 $("q").addEventListener("input",drawLib);
-$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;set.push({n:b.dataset.add,d:false});saveSet();drawSet();b.textContent="Added ✓";setTimeout(()=>b.textContent="Add to set",1200)});
+$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;set.push({n:b.dataset.add,d:false});saveSet();drawSet();toast(`Added ${b.dataset.add} to the set (${set.length} game${set.length===1?"":"s"})`,"View set",()=>$("rosH").scrollIntoView({behavior:"smooth",block:"start"}));b.textContent="Added ✓";setTimeout(()=>b.textContent="Add to set",1200)});
 drawF();drawLib();
 const lo=load("libOpen",null);$("libD").open=lo===null?!matchMedia("(max-width:760px)").matches:lo;
 $("libD").addEventListener("toggle",()=>save("libOpen",$("libD").open));
+function updNow(){$("mNow").innerHTML=(picked.length?`<b>${picked.map(esc).join(", ")}</b> · `:"")+esc(cur)}
+updNow();
 }
 </script>
 </body>
