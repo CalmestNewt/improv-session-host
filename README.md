@@ -6,13 +6,15 @@ A single-page web app for running improv sessions, rehearsals and classes.
 
 ## Features
 
-- **Suggestions**: random locations, relationships, occupations, objects, emotions, first lines and genres, plus a one-tap full scene setup (who, where, object).
-- **Scene clock**: 1 to 20 minute presets, a yellow warning at 30 seconds, a chime and vibration at time, and the screen kept awake while running where the browser allows it. On phones a clock bar stays pinned to the bottom of the screen.
+- **Suggestions**: random locations, relationships, occupations, objects, emotions, first lines and genres (every item comes up once before any repeat), a one-tap full scene setup, and a field to show the audience's own suggestion.
+- **Scene clock**: 1 to 20 minute presets or any length, +30 seconds mid-scene, a yellow warning at 30 seconds, a chime and vibration at time, and the screen kept awake while running where the browser allows it. A bar pinned to the bottom of the screen shows who's up, the suggestion and the clock whenever the main clock is scrolled away.
 - **Players**: a roster you can sit people out of, fair picks that favour whoever has played least, random team splits, and undo when removing a player.
-- **Run of show**: tonight's set list in order. Ticking a game off loads the next one's length into the clock. Includes session notes you can copy out with the set list.
+- **Run of show**: tonight's set list in order. Ticking a game off loads the next one's length into the clock, without interrupting a running scene. Includes session notes you can copy out with the set list.
 - **Game library**: 33 warm-ups, short-form games and long-form structures, each with rules, player count, length and a side-coaching tip. Searchable and filterable.
 
-The roster, set list, notes and settings are saved in the browser's localStorage on that device.
+**New session** resets play counts, sat-out players and ticked games (and optionally notes) for the next night.
+
+The roster, set list, notes, current picks and settings are saved in the browser's localStorage on that device.
 
 ## Running it
 
