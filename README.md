@@ -1,4 +1,6 @@
-# Improv Session Host
+# Yes, Anderer
+
+### Improv session host
 
 A single-page web app for running improv sessions, rehearsals and classes.
 
