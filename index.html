@@ -17,7 +17,7 @@
 <style>
 /* VOICE everyday, a host's tool used live in a rehearsal room
    IDEA the stage itself: curtains, a spotlight, an audience suggestion card held up to the house
-   PICTURE the stage band: suggestion card in the spotlight, scene timer as a big marquee clock
+   PICTURE the stage band: suggestion card in the spotlight, with the run of show and players below
    COLOUR curtain red ground band, white house, ink; gaffer-tape blue accent for picks and live states
    TYPE Alfa Slab One (playbill) + Work Sans
    LAYOUT stage band full width (card | timer), then players | run of show, then game library; one column under 600px */
@@ -49,7 +49,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .top h1{font-size:clamp(30px,4.4vw,48px)}
 .top p{margin:0;color:#f3d9de;font-size:15px;max-width:30em}
 .top .sub{color:#f3d9de;font-size:clamp(17px,1.8vw,20px);font-weight:500;margin-top:6px}
-.deck{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;padding-bottom:26px}
+.deck{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-bottom:26px}
 .sug{background:var(--spot);color:#1a1218;border-radius:16px;padding:22px 24px;box-shadow:0 14px 0 -6px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:14px;min-height:320px}
 .sug .big{height:clamp(120px,13vw,170px);overflow:hidden;display:flex;align-items:center}
 .sug .big.multi{height:clamp(170px,17vw,230px)}
@@ -68,57 +68,36 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .sug .row button:not(.pri){background:#fff;color:#1a1218;border-color:#bfaea8}
 .sug .row button:not(.pri):hover{border-color:#1a1218}
 .hist{font-size:14px;color:#6b5d63;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
-.histrow{display:flex;align-items:center;gap:10px}
-.histrow button{flex:none;background:#fff;color:#1a1218;border-color:#bfaea8}
-@media(hover:none){.kbd{display:none}}
 .short{display:none}
 @media(max-width:600px){.long{display:none}.short{display:inline}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.own{display:flex;gap:8px}.own input{flex:1;background:#fff;color:#1a1218;border-color:#d8c8c2}.own input::placeholder{color:#7a6c72}
-.own button{background:#fff;color:#1a1218;border-color:#bfaea8}
 .topr{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .hbtn{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .topr button{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.35)}
-.cust{align-items:center;color:#e5c9cf;font-size:15px}.cust label{margin-right:4px}
-.cust input{width:6.5em;background:#2a1419;color:#fff;border-color:#4b2630}.cust input::placeholder{color:#c9aab2}
 dialog{border:0;border-radius:16px;padding:24px;width:min(440px,calc(100% - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
 dialog::backdrop{background:rgba(20,10,14,.6)}
 dialog h2{font-size:26px;margin-bottom:6px}
 .opt{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.opt input{width:22px;height:22px;accent-color:var(--red)}
 dialog .row{margin-top:14px}
 @media(max-height:520px){dialog{padding:14px 20px;max-height:calc(100% - 16px)}dialog h2{font-size:20px}dialog .mut{display:none}#nsF{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}#nsF h2,#nsF .row{grid-column:1/-1}dialog .row{margin-top:8px;position:sticky;bottom:0;background:var(--bg)}}
-.clock{background:#140a0e;border:2px solid #3a1c24;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
-.clock .lbl{display:flex;justify-content:space-between;color:#e5c9cf;font-size:15px}
-.time{font-family:"Alfa Slab One",Georgia,serif;font-size:clamp(56px,8vw,92px);line-height:1;text-align:center;font-variant-numeric:tabular-nums;color:var(--spot);text-shadow:0 0 18px rgba(255,220,150,.35)}
-.time.warn{color:#ffcf3f}.time.over{color:#ff6b7d}
-.bar{height:10px;border-radius:5px;background:#3a1c24;overflow:hidden}.bar i{display:block;height:100%;background:var(--spot);width:100%;transition:width .3s linear}
 .row{display:flex;flex-wrap:wrap;gap:8px}
-.clock button{background:#2a1419;color:#fff;border-color:#4b2630;flex:1 1 auto}
-.clock button.pri{background:var(--blue);border-color:var(--blue)}
-.clock button[aria-pressed=true]{border-color:var(--spot);color:var(--spot)}
-.hintrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.clock .snd{flex:none;display:inline-flex;align-items:center;gap:8px;border-color:#4b2630;color:#fff;background:#2a1419;white-space:nowrap}
-.clock .snd .x{display:none}.clock .snd.off{color:#ff9aa9;border-color:#6d2a38}.clock .snd.off .w{display:none}.clock .snd.off .x{display:inline}
 @media(max-width:760px){.deck{grid-template-columns:minmax(0,1fr)}.stage{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,240,200,.25),transparent 70%),#2a0a12}.sug{min-height:0;padding:16px;gap:12px}.sug .big{height:108px}.sug .big.multi{height:176px}.cats{gap:6px}.cats button{padding:6px 12px}.acts button{flex:1 1 auto}.top p{display:none}.top{align-items:flex-start;flex-wrap:nowrap}}
-body{padding-bottom:96px}
+body{padding-bottom:84px}
 .mbar{display:flex;flex-wrap:wrap;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:8px 12px;align-items:center;padding:10px max(16px,calc((100% - 1240px)/2)) calc(10px + env(safe-area-inset-bottom,0px));background:#140a0e;color:#fff;border-top:2px solid #3a1c24;transition:transform .2s}
 .mbar.hide,body.typing .mbar{transform:translateY(110%)}
-.mbar.cardvis .np{display:none}
 .np{display:flex;flex:1;min-width:16em;align-items:center;gap:10px}
 .np span{flex:1;font-size:15px;line-height:1.3;color:#f3d9de;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .np b{color:#fff}
-.mbar .mt{font-family:"Alfa Slab One",Georgia,serif;font-size:32px;line-height:1;font-variant-numeric:tabular-nums;color:var(--spot);white-space:nowrap;min-width:3.2em}
-.mbar .mt.warn{color:#ffcf3f}.mbar .mt.over{color:#ff6b7d}
 .mbar button{background:#2a1419;color:#fff;border-color:#4b2630}
 .mbar button.pri{background:var(--blue);border-color:var(--blue);min-width:84px}
-@media(max-width:760px){body{padding-bottom:150px}.mbar{gap:8px}.np{width:100%;flex:none;min-width:0}.mbar .mt{flex:1;min-width:0;font-size:30px}.mbar button{padding:8px 12px}.mbar button.pri{min-width:76px}}
+@media(max-width:760px){body{padding-bottom:96px}.np{width:100%;flex:none;min-width:0}}
 .toast{position:fixed;left:50%;bottom:20px;z-index:30;transform:translateX(-50%);width:min(560px,calc(100% - 32px));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:12px;background:#1a1218;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3);font-size:15px}
 .toast[hidden]{display:none}.toast span{flex:1}
 .toast button{background:transparent;color:#9ec0ff;border-color:#3a3340;font-weight:700;flex:none}
 </style>
 <section class="band stage">
  <div class="wrap">
-  <div class="top"><div><h1>Yes, Anderer</h1><div class="sub">Improv session host</div></div><div class="topr"><p>Get suggestions, run the clock, pick who goes up, keep the night moving.</p><div class="hbtn"><button id="inst" hidden>Install app</button><button id="newS">New session</button></div></div></div>
+  <div class="top"><div><h1>Yes, Anderer</h1><div class="sub">Improv session host</div></div><div class="topr"><p>Get suggestions, pick who goes up, keep the night moving.</p><div class="hbtn"><button id="inst" hidden>Install app</button><button id="newS">New session</button></div></div></div>
   <dialog id="nsD" aria-labelledby="nsH">
    <form method="dialog" id="nsF">
     <h2 id="nsH">Start a new session</h2>
@@ -134,22 +113,12 @@ body{padding-bottom:96px}
     <div class="big" id="sBig"><span id="sTxt" aria-live="polite"><span class="cat" id="sCat"></span><span id="sMain">A laundromat at 3 a.m.</span></span></div>
     <div class="cats" id="cats"></div>
     <div class="row acts"><button class="pri" id="sGo">New suggestion</button><button id="sCombo"><span class="long">Full scene setup</span><span class="short">Full setup</span></button></div>
-    <form class="own" id="ownF"><label for="own" class="vh">The audience's suggestion</label><input id="own" placeholder="Type the audience's suggestion" autocomplete="off" maxlength="120"><button>Show it</button></form>
-    <div class="histrow"><p class="hist" id="sHist"></p><button id="sCopy">Copy</button></div>
-   </div>
-   <div class="clock">
-    <div class="lbl"><span>Scene clock</span><span id="tState">Ready</span></div>
-    <div class="time" id="tTime">3:00</div>
-    <div class="bar"><i id="tBar"></i></div>
-    <div class="row" id="tPre"></div>
-    <form class="row cust" id="tCust" novalidate><label for="tMin">Other length</label><input id="tMin" type="number" min="0.5" max="99" step="0.5" inputmode="decimal" placeholder="min"><button>Set</button></form>
-    <div class="row"><button class="pri" id="tGo">Start</button><button id="tAdd" aria-label="Add 30 seconds">+30s</button><button id="tReset">Reset</button></div>
-    <div class="hintrow"><div class="mut" style="color:#c9aab2">Flashes yellow at 30 seconds, rings at time.<span class="kbd"> Space starts or pauses.</span></div><button id="tSnd" class="snd" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke-width="1.5"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg><span id="tSndT">Sound on</span></button></div>
+    <p class="hist" id="sHist"></p>
    </div>
   </div>
  </div>
 </section>
-<div class="mbar hide" id="mbar" aria-label="Now playing and scene clock"><div class="np"><span id="mNow"></span><button id="mSug">New idea</button></div><span class="mt" id="mTime">3:00</span><button id="mAdd" aria-label="Add 30 seconds">+30s</button><button id="mReset">Reset</button><button class="pri" id="mGo">Start</button></div>
+<div class="mbar hide" id="mbar" aria-label="Now playing"><div class="np"><span id="mNow"></span><button id="mSug">New idea</button></div></div>
 
 <div class="toast" id="toast" role="status" hidden><span id="toastT"></span><button id="toastB"></button></div>
 
@@ -203,7 +172,7 @@ textarea{width:100%;min-height:96px;resize:vertical}
   </div>
   <div class="panel">
    <h2 id="rosH" style="scroll-margin-top:16px">Run of show</h2>
-   <div class="mut"><span class="long">Tonight's set, in order. Tick a game off and the next one takes the stage; its clock length loads into the scene clock.</span><span class="short">Tick a game off to load the next one. Drag the dots to reorder.</span></div>
+   <div class="mut"><span class="long">Tonight's set, in order. Tick a game off and the next one takes the stage.</span><span class="short">Tick a game off to load the next one. Drag the dots to reorder.</span></div>
    <ol class="show" id="show"></ol>
    <div class="row"><button id="nextG" class="pri">Next game</button><button id="clrDone">Clear finished</button><button id="clrAll">Empty the set</button></div>
   </div>
@@ -258,40 +227,41 @@ const X={"Occasion": ["a retirement party", "a surprise 40th birthday", "an offi
 const ASK={"Location": ["a location", "Location", "Locations"], "Relationship": ["a relationship", "Relationship", "Relationships"], "Emotion": ["an emotion", "Emotion", "Emotions"], "Genre": ["a genre", "Genre", "Genres"], "First line": ["a first line", "First line", "First lines"], "Occasion": ["a reason for a party", "Party", "Parties"], "Quirk": ["a quirk", "Quirk", "Quirks"], "Expertise": ["a subject", "Expert subject", "Subjects"], "Task": ["an everyday task", "Task", "Tasks"], "Trip": ["a holiday", "Holiday", "Holidays"], "Heading": ["a destination", "Heading to", "Destinations"], "Title": ["a story title", "Story title", "Titles"], "Word": ["one word", "Word", "Words"], "Letter": ["a letter", "Starting letter", "Letters"]};
 const RECIPE={"Zip Zap Zop": null, "Pass the Clap": null, "Mind Meld": null, "Sound and Movement": null, "Count to Twenty": null, "Mirror": null, "Gift Giving": null, "Word at a Time": [["Title"]], "Yes, And": [["Occasion"]], "Three Line Scenes": [["Relationship"], ["Location"]], "Freeze Tag": [["Location"]], "Party Quirks": [["Occasion"], ["Quirk", 3]], "Questions Only": [["Relationship"], ["Location"]], "Alphabet Scene": [["Letter"], ["Location"]], "Expert Panel": [["Expertise"]], "Emotional Rollercoaster": [["Relationship"], ["Location"], ["Emotion", 5]], "Sit, Stand, Lie": [["Relationship"], ["Location"]], "Genre Replay": [["Relationship"], ["Location"], ["Genre", 4]], "Half-Life": [["Relationship"], ["Location"]], "Story, Story, Die": [["Title"]], "New Choice": [["Relationship"], ["Location"]], "Slide Show": [["Trip"]], "Dubbing": [["Relationship"], ["Location"]], "Helping Hands": [["Task"]], "Hitchhiker": [["Heading"], ["Quirk", 4]], "Lines from a Hat": [["Relationship"], ["Location"]], "Space Jump": [["Location", 5]], "Last Letter": [["Relationship"], ["Location"]], "Montage": [["Word"]], "La Ronde": [["Word"]], "Harold": [["Word"]], "Monoscene": [["Location"]], "Armando": [["Word"]]};
 const L=[
- ["Zip Zap Zop","Warm-up","6+ players",5,"Circle up. Point and pass 'zip', then 'zap', then 'zop' in order, as fast as you can. A mistake gets a cheer, not a pause.","Side-coach eye contact and speed over getting it right."],
- ["Word at a Time","Warm-up","4+ players",5,"Circle tells one story, one word per person. Every so often someone says 'The end' and you start fresh.","If it stalls, push for the obvious next word."],
- ["Yes, And","Warm-up","Pairs",4,"Partners plan a party. Every line starts with 'Yes, and' and builds on the last idea.","Swap to 'Yes, but' for one round so they feel the difference."],
- ["Pass the Clap","Warm-up","6+ players",3,"Pass a clap around the circle by turning and clapping in unison with your neighbour. Reverse it, speed it up.","Watch for shared timing, not volume."],
- ["Mind Meld","Warm-up","6+ players",4,"Two players say a random word on three. The next pair tries to find the word that links them, until two people say the same word.","Celebrate the near misses."],
- ["Sound and Movement","Warm-up","6+ players",5,"One player makes a sound with a gesture, the circle copies it, then the next person changes it a little.","Bigger bodies, clearer copies."],
- ["Three Line Scenes","Warm-up","Pairs",10,"Pairs establish who, what and where in three lines, then step out.","Line one should name a relationship or place."],
- ["Count to Twenty","Warm-up","6+ players",5,"Eyes closed, the group counts to twenty one voice at a time, with no set order. If two people speak at once, start again from one.","Slow down and listen; the group gets there when nobody rushes."],
- ["Mirror","Warm-up","Pairs",5,"Partners face each other and one leads slow movements the other mirrors. Switch leaders, then try it with no set leader.","Slow and smooth; the goal is that an onlooker can't tell who leads."],
- ["Gift Giving","Warm-up","Pairs or circle",4,"Hand a partner an invisible gift of any shape. They name what it is and thank you for it specifically, then give one back.","Accept the gift fully; the receiver decides what it is."],
- ["Freeze Tag","Short-form","4+ players",5,"Two players start a scene. Anyone shouts 'Freeze', taps someone out, takes their exact pose and starts a new scene.","Justify the pose; don't continue the old scene."],
- ["Party Quirks","Short-form","4 players",5,"A host throws a party. Each guest has a secret quirk from the audience; the host guesses who they are.","Guests reveal the quirk in small steps."],
- ["Questions Only","Short-form","2 + line",3,"Every line must be a question. Hesitate, repeat or make a statement and you're out; the next player jumps in.","Keep the scene about something, not just questions."],
- ["Alphabet Scene","Short-form","2 players",3,"Each line starts with the next letter of the alphabet, from a letter the audience picks.","Let the story lead; the letters will follow."],
- ["Expert Panel","Short-form","3-4 players",4,"Panelists answer audience questions as made-up experts on an absurd subject.","Each expert needs one strong point of view."],
- ["Emotional Rollercoaster","Short-form","2-3 players",3,"The host calls out new emotions during a scene; players switch at once and carry on.","Keep the same story through every shift."],
- ["Sit, Stand, Lie","Short-form","3 players",3,"At all times one player sits, one stands, one lies down. Change position and someone else must change too, with a reason.","Every move needs a justification."],
- ["Genre Replay","Short-form","2-3 players",5,"Play a one-minute scene, then replay it in genres from the audience.","Keep the same beats; change the style."],
- ["Half-Life","Short-form","2-3 players",3,"Play a scene in 60 seconds, then 30, 15, 8, 4, 2, keeping every key moment.","Name the big beats after round one."],
- ["Story, Story, Die","Short-form","4-6 players",4,"The conductor points to storytellers who carry on mid-sentence. Fumble and the audience picks how you die.","Keep the deaths quick and the story going."],
- ["New Choice","Short-form","2 players + caller",3,"A caller says 'New choice' and the last line must be replaced with a different one.","Callers should pick lines that reveal something."],
- ["Slide Show","Short-form","3-4 players",4,"A narrator presents holiday slides; players form each slide as a frozen picture and the narrator explains it.","Freeze, then let the narrator justify."],
- ["Dubbing","Short-form","4 players",3,"Two players act the scene silently, mouthing words, while two at the side supply their voices. Swap who's dubbing halfway.","Actors commit to whatever the voices say, and the voices watch the actors' bodies."],
- ["Helping Hands","Short-form","3-4 players",3,"One player puts their hands behind their back; a player behind them supplies the arms. The scene involves cooking, make-up or some other busy task.","The arms should be generous, and the front player justifies every gesture."],
- ["Hitchhiker","Short-form","4 players",4,"Four seats in a car. Each new hitchhiker brings a strong quirk, and everyone in the car catches it. The driver leaves to make room.","Make each quirk clear in the first line so the others can copy it."],
- ["Lines from a Hat","Short-form","2-3 players",3,"The audience writes lines on slips before the show. Players pull one out at random during the scene and must justify it.","Read the line as if it's the most natural thing to say."],
- ["Space Jump","Short-form","5 players",4,"One player starts a scene. On 'Jump', a new player enters a brand-new scene. After five scenes, rewind them in reverse, each player leaving in turn.","Remember each scene's last line so you can pick it back up."],
- ["Last Letter","Short-form","2 players",3,"Each line must start with the last letter of your partner's previous line. Mistakes get a buzz and a quick restart.","Keep the story going, not just the wordplay."],
- ["Montage","Long-form","5+ players",20,"Scenes inspired by one suggestion, linked by theme. Edit with sweeps or tag-outs.","Edit on a laugh or a strong reveal."],
- ["La Ronde","Long-form","5+ players",15,"Two-person scenes in a chain: A and B, then B and C, then C and D, until the last player meets A.","Each new pair shifts the relationship."],
- ["Harold","Long-form","6-8 players",30,"Opening, three beats of three scenes with group games between them; threads connect in the third beat.","Return to characters; let the third beat pay off."],
- ["Monoscene","Long-form","4-8 players",20,"One continuous scene in one place and time, with no edits.","Players enter with a clear reason to be there."],
- ["Armando","Long-form","5-8 players",25,"A monologist tells a true story inspired by the suggestion. The cast plays scenes drawn from it, and the monologist returns with new stories between runs.","Pull ideas from the story's details, not a retelling of it."]
+ ["Zip Zap Zop","Warm-up","6+ players",2.5,"Circle up. Point and pass 'zip', then 'zap', then 'zop' in order, as fast as you can. A mistake gets a cheer, not a pause.","Side-coach eye contact and speed over getting it right."],
+ ["Word at a Time","Warm-up","4+ players",2.5,"Circle tells one story, one word per person. Every so often someone says 'The end' and you start fresh.","If it stalls, push for the obvious next word."],
+ ["Yes, And","Warm-up","Pairs",2,"Partners plan a party. Every line starts with 'Yes, and' and builds on the last idea.","Swap to 'Yes, but' for one round so they feel the difference."],
+ ["Pass the Clap","Warm-up","6+ players",1.5,"Pass a clap around the circle by turning and clapping in unison with your neighbour. Reverse it, speed it up.","Watch for shared timing, not volume."],
+ ["Mind Meld","Warm-up","6+ players",2,"Two players say a random word on three. The next pair tries to find the word that links them, until two people say the same word.","Celebrate the near misses."],
+ ["Sound and Movement","Warm-up","6+ players",2.5,"One player makes a sound with a gesture, the circle copies it, then the next person changes it a little.","Bigger bodies, clearer copies."],
+ ["Three Line Scenes","Warm-up","Pairs",5,"Pairs establish who, what and where in three lines, then step out.","Line one should name a relationship or place."],
+ ["Count to Twenty","Warm-up","6+ players",2.5,"Eyes closed, the group counts to twenty one voice at a time, with no set order. If two people speak at once, start again from one.","Slow down and listen; the group gets there when nobody rushes."],
+ ["Mirror","Warm-up","Pairs",2.5,"Partners face each other and one leads slow movements the other mirrors. Switch leaders, then try it with no set leader.","Slow and smooth; the goal is that an onlooker can't tell who leads."],
+ ["Gift Giving","Warm-up","Pairs or circle",2,"Hand a partner an invisible gift of any shape. They name what it is and thank you for it specifically, then give one back.","Accept the gift fully; the receiver decides what it is."],
+ ["Freeze Tag","Short-form","4+ players",2.5,"Two players start a scene. Anyone shouts 'Freeze', taps someone out, takes their exact pose and starts a new scene.","Justify the pose; don't continue the old scene."],
+ ["Party Quirks","Short-form","4 players",2.5,"A host throws a party. Each guest has a secret quirk from the audience; the host guesses who they are.","Guests reveal the quirk in small steps."],
+ ["Questions Only","Short-form","2 + line",1.5,"Every line must be a question. Hesitate, repeat or make a statement and you're out; the next player jumps in.","Keep the scene about something, not just questions."],
+ ["Alphabet Scene","Short-form","2 players",1.5,"Each line starts with the next letter of the alphabet, from a letter the audience picks.","Let the story lead; the letters will follow."],
+ ["Expert Panel","Short-form","3-4 players",2,"Panelists answer audience questions as made-up experts on an absurd subject.","Each expert needs one strong point of view."],
+ ["Emotional Rollercoaster","Short-form","2-3 players",1.5,"The host calls out new emotions during a scene; players switch at once and carry on.","Keep the same story through every shift."],
+ ["Sit, Stand, Lie","Short-form","3 players",1.5,"At all times one player sits, one stands, one lies down. Change position and someone else must change too, with a reason.","Every move needs a justification."],
+ ["Genre Replay","Short-form","2-3 players",2.5,"Play a one-minute scene, then replay it in genres from the audience.","Keep the same beats; change the style."],
+ ["Half-Life","Short-form","2-3 players",1.5,"Play a scene in 60 seconds, then 30, 15, 8, 4, 2, keeping every key moment.","Name the big beats after round one."],
+ ["Story, Story, Die","Short-form","4-6 players",2,"The conductor points to storytellers who carry on mid-sentence. Fumble and the audience picks how you die.","Keep the deaths quick and the story going."],
+ ["New Choice","Short-form","2 players + caller",1.5,"A caller says 'New choice' and the last line must be replaced with a different one.","Callers should pick lines that reveal something."],
+ ["Slide Show","Short-form","3-4 players",2,"A narrator presents holiday slides; players form each slide as a frozen picture and the narrator explains it.","Freeze, then let the narrator justify."],
+ ["Dubbing","Short-form","4 players",1.5,"Two players act the scene silently, mouthing words, while two at the side supply their voices. Swap who's dubbing halfway.","Actors commit to whatever the voices say, and the voices watch the actors' bodies."],
+ ["Helping Hands","Short-form","3-4 players",1.5,"One player puts their hands behind their back; a player behind them supplies the arms. The scene involves cooking, make-up or some other busy task.","The arms should be generous, and the front player justifies every gesture."],
+ ["Hitchhiker","Short-form","4 players",2,"Four seats in a car. Each new hitchhiker brings a strong quirk, and everyone in the car catches it. The driver leaves to make room.","Make each quirk clear in the first line so the others can copy it."],
+ ["Lines from a Hat","Short-form","2-3 players",1.5,"The audience writes lines on slips before the show. Players pull one out at random during the scene and must justify it.","Read the line as if it's the most natural thing to say."],
+ ["Space Jump","Short-form","5 players",2,"One player starts a scene. On 'Jump', a new player enters a brand-new scene. After five scenes, rewind them in reverse, each player leaving in turn.","Remember each scene's last line so you can pick it back up."],
+ ["Last Letter","Short-form","2 players",1.5,"Each line must start with the last letter of your partner's previous line. Mistakes get a buzz and a quick restart.","Keep the story going, not just the wordplay."],
+ ["Montage","Long-form","5+ players",10,"Scenes inspired by one suggestion, linked by theme. Edit with sweeps or tag-outs.","Edit on a laugh or a strong reveal."],
+ ["La Ronde","Long-form","5+ players",7.5,"Two-person scenes in a chain: A and B, then B and C, then C and D, until the last player meets A.","Each new pair shifts the relationship."],
+ ["Harold","Long-form","6-8 players",15,"Opening, three beats of three scenes with group games between them; threads connect in the third beat.","Return to characters; let the third beat pay off."],
+ ["Monoscene","Long-form","4-8 players",10,"One continuous scene in one place and time, with no edits.","Players enter with a clear reason to be there."],
+ ["Armando","Long-form","5-8 players",12.5,"A monologist tells a true story inspired by the suggestion. The cast plays scenes drawn from it, and the monologist returns with new stories between runs.","Pull ideas from the story's details, not a retelling of it."]
 ];
+const mins=m=>m%1?`${Math.floor(m)}½`:`${m}`;
 const SHORT={"Zip Zap Zop": "Pass zip, zap, zop around the circle, fast.", "Word at a Time": "The circle tells a story one word each.", "Yes, And": "Plan a party where every line builds on the last.", "Pass the Clap": "Pass a shared clap around the circle in sync.", "Mind Meld": "Pairs say words at once until two match.", "Sound and Movement": "Copy a sound and gesture, then change it a little.", "Three Line Scenes": "Set up who, what and where in three lines.", "Count to Twenty": "Count to twenty together, one voice at a time.", "Mirror": "Partners mirror each other's slow movements.", "Gift Giving": "Hand over an invisible gift; the receiver names it.", "Freeze Tag": "Freeze, tap someone out, start a new scene from the pose.", "Party Quirks": "The host guesses each guest's secret quirk.", "Questions Only": "Every line must be a question, or you're out.", "Alphabet Scene": "Each line starts with the next letter of the alphabet.", "Expert Panel": "Made-up experts take audience questions.", "Emotional Rollercoaster": "Switch emotions whenever the host calls one.", "Sit, Stand, Lie": "One sits, one stands, one lies down at all times.", "Genre Replay": "Replay the same scene in different genres.", "Half-Life": "Replay the scene in half the time, again and again.", "Story, Story, Die": "Pick up the story mid-sentence; fumble and you die.", "New Choice": "A caller makes players replace their last line.", "Slide Show": "Players freeze into holiday slides a narrator explains.", "Dubbing": "Two act silently while two others voice them.", "Helping Hands": "Someone else's arms become yours.", "Hitchhiker": "Each new passenger's quirk takes over the car.", "Lines from a Hat": "Pull audience-written lines and justify them.", "Space Jump": "Stack five scenes, then rewind back through them.", "Last Letter": "Start each line with your partner's last letter.", "Montage": "Scenes linked by theme from one suggestion.", "La Ronde": "A chain of two-person scenes that loops back.", "Harold": "Three beats of scenes and group games that connect.", "Monoscene": "One continuous scene with no edits.", "Armando": "True stories from a monologist inspire scenes."};
 const types=["All","Warm-up","Short-form","Long-form"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -322,42 +292,14 @@ const drawN=(c,n)=>{const out=[];let guard=0;while(out.length<n&&guard++<50){con
 const askFor=r=>{const a=r.map(([k,n])=>n>1?`${n} ${ASK[k][2].toLowerCase()}`:ASK[k][0]);return a.length>1?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:a[0]};
 const gameSetup=()=>{const r=RECIPE[curGame];if(r===null)return [`${curGame} · no suggestion needed`,"Jump straight in."];if(!r)return null;return [`${curGame} · ask for ${askFor(r)}`,r.map(([k,n])=>n>1?`${ASK[k][2]}: ${drawN(k,n).join(" · ")}`:`${ASK[k][1]}: ${draw(k)}`).join("\n")]};
 const newSug=()=>{if(cat==="Game"&&curGame){const g=gameSetup();if(g){show(g[0],g[1]);return}}const c=cat==="Anything"?rnd(Object.keys(S)):cat==="Game"?"Location":cat;show(c,draw(c))};
-const gameChanged=name=>{if(name===curGame)return;curGame=name||null;if(curGame)setTimeout(()=>loadClock(),0);if(!booted){drawCats();return}if(curGame){cat="Game";save("cat",cat);drawCats();newSug()}else{drawCats()}};
+const gameChanged=name=>{if(name===curGame)return;curGame=name||null;if(!booted){drawCats();return}if(curGame){cat="Game";save("cat",cat);drawCats();newSug()}else{drawCats()}};
 $("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;save("cat",cat);drawCats();newSug()});
 $("sGo").onclick=newSug;$("mSug").onclick=newSug;
 const low=t=>t.replace(/^(A|An|The) /,m=>m.toLowerCase());
 $("sCombo").onclick=()=>show("Full scene setup",`${draw("Relationship")} at ${low(draw("Location"))}, with ${low(draw("Object"))}`);
-$("ownF").addEventListener("submit",e=>{e.preventDefault();const v=$("own").value.trim();if(!v){$("own").focus();return}show("From the audience",v);$("own").value="";$("own").blur()});
-$("sCopy").onclick=()=>{navigator.clipboard?.writeText(cur).then(()=>flash("sCopy","Copied"),()=>flash("sCopy","Can't copy"))};
-const flash=(id,t)=>{const b=$(id),o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1200)};
 drawCats();$("sMain").textContent=cur;$("sCat").textContent=catLabel(curC);$("sHist").textContent=histTxt();$("sBig").classList.toggle("multi",cur.includes("\n"));fit();
 
-/* timer */
-let len=180,left=180,pend=0,run=false,tick=null,snd=load("snd",true),last=0,ac=null,warned=false;
-const pres=[1,2,3,5,10,20];
-const fmt=s=>{const a=Math.abs(Math.round(s));return(s<0?"-":"")+Math.floor(a/60)+":"+String(a%60).padStart(2,"0")};
-const drawPre=()=>{$("tPre").innerHTML=pres.map(m=>`<button data-m="${m}" aria-pressed="${len===m*60}">${m} min</button>`).join("")};
-const paint=()=>{const t=$("tTime"),st=left<=0?" over":left<=30?" warn":"";t.textContent=fmt(left);t.className="time"+st;$("mTime").textContent=fmt(left);$("mTime").className="mt"+st;$("mGo").textContent=run?"Pause":"Start";$("tBar").style.width=Math.max(0,left/len*100)+"%";$("tState").textContent=run?(left<=0?"Over time":"Running"):(left===len?"Ready":"Paused");$("tGo").textContent=run?"Pause":"Start";$("tSnd").setAttribute("aria-pressed",snd);$("tSnd").setAttribute("aria-label",snd?"Sound on. Tap to mute":"Sound muted. Tap to turn on");$("tSndT").textContent=snd?"Sound on":"Muted";$("tSnd").classList.toggle("off",!snd)};
-const beep=(f,d)=>{if(!snd||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch(e){}};
-const step=()=>{const now=Date.now();left-=(now-last)/1000;last=now;if(left<=30&&!warned&&left>0){warned=true;beep(660,.25)}if(left<=0&&run&&!tick.rang){tick.rang=true;try{navigator.vibrate?.([300,150,300,150,600])}catch(e){}beep(880,.4);setTimeout(()=>beep(880,.4),450);setTimeout(()=>beep(1175,.7),900)}paint()};
-let wl=null;
-const wake=on=>{try{if(on&&!wl&&navigator.wakeLock&&document.visibilityState==="visible"){navigator.wakeLock.request("screen").then(l=>{wl=l;l.addEventListener("release",()=>{wl=null})},()=>{})}else if(!on&&wl){wl.release().catch(()=>{});wl=null}}catch(e){}};
-document.addEventListener("visibilitychange",()=>{if(run&&document.visibilityState==="visible"){wake(true);step()}});
-const toggle=()=>{if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}try{ac?.resume?.()}catch(e){}run=!run;if(run){last=Date.now();tick=setInterval(step,200);tick.rang=left<=0}else clearInterval(tick);wake(run);paint()};
-const setLen=s=>{pend=0;len=s;left=s;warned=false;if(run){clearInterval(tick);run=false;wake(false)}drawPre();paint()};
-const reset=()=>setLen(pend||len);
-const add30=()=>{left+=30;if(left>len)len=Math.ceil(left);if(left>30)warned=false;if(left>0&&tick)tick.rang=false;paint()};
-$("tGo").onclick=toggle;$("tReset").onclick=reset;$("tAdd").onclick=add30;
-$("mGo").onclick=toggle;$("mReset").onclick=reset;$("mAdd").onclick=add30;
-$("tCust").addEventListener("submit",e=>{e.preventDefault();const m=parseFloat($("tMin").value);if(m>=.5&&m<=99){setLen(Math.round(m*60));$("tMin").value="";$("tMin").blur()}else toast("Enter a length between 0.5 and 99 minutes")});
-const clockIO=new IntersectionObserver(es=>{for(const e of es)$("mbar").classList.toggle("hide",e.isIntersecting)},{threshold:1});
-clockIO.observe($("tGo").parentElement);
-$("tSnd").onclick=()=>{snd=!snd;save("snd",snd);paint()};
-$("tPre").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLen(b.dataset.m*60)});
-document.addEventListener("keydown",e=>{if(e.code==="Space"&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();toggle()}});
-drawPre();paint();
 
-/* players */
 let P=load("players",[]);
 if(Array.isArray(P)&&P.map(p=>p.n).join()==="Ana,Ben,Chidi,Dee,Eli,Fran,Gus,Hana"){P=[];save("players",P)}
 if(!Array.isArray(P))P=[];
@@ -385,9 +327,8 @@ let set=load("set",[]);
 if(!Array.isArray(set))set=[];
 if(set.map(x=>x.n).join()==="Zip Zap Zop,Word at a Time,Freeze Tag,Party Quirks,Montage"){set=[];save("set",set)}
 const saveSet=()=>save("set",set);
-const drawSet=()=>{const now=set.findIndex(s=>!s.d);gameChanged(now>=0?set[now].n:null);$("show").innerHTML=set.length?set.map((s,i)=>{const g=byName(s.n)||[s.n,"","",5];return`<li class="${s.d?"done":""}${i===now?" now":""}" data-i="${i}"><button class="grip" data-grip="${i}" aria-label="Reorder ${esc(g[0])}. Drag, or use the arrow keys"><svg viewBox="0 0 12 20" width="12" height="20" aria-hidden="true" fill="currentColor"><circle cx="3" cy="4" r="1.8"/><circle cx="9" cy="4" r="1.8"/><circle cx="3" cy="10" r="1.8"/><circle cx="9" cy="10" r="1.8"/><circle cx="3" cy="16" r="1.8"/><circle cx="9" cy="16" r="1.8"/></svg></button><label class="tick"><input type="checkbox" class="ck" id="ck${i}" data-ck="${i}" ${s.d?"checked":""}><span><span class="nm">${esc(g[0])}</span>${SHORT[g[0]]?`<span class="desc">${esc(SHORT[g[0]])}</span>`:""}<span class="meta">${esc(g[1])} · <span class="nw">${esc(g[2])}</span> · <span class="nw">${g[3]} min</span>${i===now?` · <span class="nw">on stage</span>`:""}</span></span></label><div class="act"><button data-up="${i}" aria-label="Move ${esc(g[0])} up" ${i===0?"disabled":""}>↑</button><button data-dn="${i}" aria-label="Move ${esc(g[0])} down" ${i===set.length-1?"disabled":""}>↓</button><button data-rm="${i}" aria-label="Remove ${esc(g[0])}">✕</button></div></li>`}).join(""):`<li class="empty" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><span>The set is empty.</span><button id="browse">Browse games</button></li>`};
-const loadClock=()=>{const s=set.find(x=>!x.d);const g=s&&byName(s.n);if(!g)return;if(run&&len!==g[3]*60){pend=g[3]*60;toast(`Clock still running. ${g[0]} (${g[3]} min) loads when you reset.`)}else if(!run)setLen(g[3]*60)};
-$("show").addEventListener("change",e=>{const i=e.target.dataset.ck;if(i!=null){set[i].d=e.target.checked;saveSet();drawSet();loadClock()}});
+const drawSet=()=>{const now=set.findIndex(s=>!s.d);gameChanged(now>=0?set[now].n:null);$("show").innerHTML=set.length?set.map((s,i)=>{const g=byName(s.n)||[s.n,"","",5];return`<li class="${s.d?"done":""}${i===now?" now":""}" data-i="${i}"><button class="grip" data-grip="${i}" aria-label="Reorder ${esc(g[0])}. Drag, or use the arrow keys"><svg viewBox="0 0 12 20" width="12" height="20" aria-hidden="true" fill="currentColor"><circle cx="3" cy="4" r="1.8"/><circle cx="9" cy="4" r="1.8"/><circle cx="3" cy="10" r="1.8"/><circle cx="9" cy="10" r="1.8"/><circle cx="3" cy="16" r="1.8"/><circle cx="9" cy="16" r="1.8"/></svg></button><label class="tick"><input type="checkbox" class="ck" id="ck${i}" data-ck="${i}" ${s.d?"checked":""}><span><span class="nm">${esc(g[0])}</span>${SHORT[g[0]]?`<span class="desc">${esc(SHORT[g[0]])}</span>`:""}<span class="meta">${esc(g[1])} · <span class="nw">${esc(g[2])}</span> · <span class="nw">${mins(g[3])} min</span>${i===now?` · <span class="nw">on stage</span>`:""}</span></span></label><div class="act"><button data-up="${i}" aria-label="Move ${esc(g[0])} up" ${i===0?"disabled":""}>↑</button><button data-dn="${i}" aria-label="Move ${esc(g[0])} down" ${i===set.length-1?"disabled":""}>↓</button><button data-rm="${i}" aria-label="Remove ${esc(g[0])}">✕</button></div></li>`}).join(""):`<li class="empty" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><span>The set is empty.</span><button id="browse">Browse games</button></li>`};
+$("show").addEventListener("change",e=>{const i=e.target.dataset.ck;if(i!=null){set[i].d=e.target.checked;saveSet();drawSet()}});
 $("show").addEventListener("click",e=>{const u=e.target.closest("[data-up]"),d=e.target.closest("[data-dn]"),r=e.target.closest("[data-rm]");
  if(u&&+u.dataset.up>0){const i=+u.dataset.up;[set[i-1],set[i]]=[set[i],set[i-1]]}
  if(d&&+d.dataset.dn<set.length-1){const i=+d.dataset.dn;[set[i+1],set[i]]=[set[i],set[i+1]]}
@@ -415,7 +356,7 @@ const dragEnd=e=>{if(!dr||e.pointerId!==dr.id)return;cancelAnimationFrame(dr.raf
  setTimeout(()=>{const order=[...$("show").querySelectorAll("li[data-i]")].map(x=>+x.dataset.i);const moved=order.some((v,k)=>v!==k);if(moved){set=order.map(k=>set[k]);saveSet()}drawSet()},160)};
 $("show").addEventListener("pointerup",dragEnd);$("show").addEventListener("pointercancel",dragEnd);
 $("show").addEventListener("keydown",e=>{const g=e.target.closest(".grip");if(!g||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();const i=+g.dataset.grip,t=e.key==="ArrowUp"?i-1:i+1;if(t<0||t>=set.length)return;moveTo(i,t);const ng=$("show").querySelector(`[data-grip="${t}"]`);if(ng)ng.focus()});
-$("nextG").onclick=()=>{const s=set.find(x=>!x.d);if(!s){if(set.length)toast("Every game in the set is done");else toast("The set is empty","Browse games",browse);return}s.d=true;saveSet();drawSet();loadClock()};
+$("nextG").onclick=()=>{const s=set.find(x=>!x.d);if(!s){if(set.length)toast("Every game in the set is done");else toast("The set is empty","Browse games",browse);return}s.d=true;saveSet();drawSet()};
 $("clrDone").onclick=()=>{set=set.filter(s=>!s.d);saveSet();drawSet()};
 $("clrAll").onclick=()=>{if($("clrAll").dataset.sure){set=[];saveSet();drawSet();delete $("clrAll").dataset.sure;$("clrAll").textContent="Empty the set"}else{$("clrAll").dataset.sure=1;$("clrAll").textContent="Tap again to empty";setTimeout(()=>{delete $("clrAll").dataset.sure;$("clrAll").textContent="Empty the set"},2500)}};
 drawSet();
@@ -425,7 +366,7 @@ let ft=load("ft","All");
 const drawF=()=>{$("filt").innerHTML=types.map(t=>`<button aria-pressed="${t===ft}" data-f="${t}">${t}</button>`).join("")};
 const drawLib=()=>{const q=$("q").value.trim().toLowerCase();const list=L.filter(g=>(ft==="All"||g[1]===ft)&&(!q||g.join(" ").toLowerCase().includes(q)));
  const op=matchMedia("(min-width:761px)").matches?" open":"";
- $("grid").innerHTML=list.length?list.map(g=>`<article class="g"><div class="gh"><div><h3>${esc(g[0])}</h3><div class="tags"><span class="t">${esc(g[1])}</span><span>${esc(g[2])}</span><span>${g[3]} min</span></div></div><button class="addb" data-add="${esc(g[0])}" aria-label="Add ${esc(g[0])} to the set"><span class="long">Add to set</span><span class="short">Add</span></button></div><details class="how"${op}><summary>How to play</summary><p>${esc(g[4])}</p><p class="tip">Coach: ${esc(g[5])}</p></details></article>`).join(""):`<div class="empty">No games match “${esc(q)}”.</div>`};
+ $("grid").innerHTML=list.length?list.map(g=>`<article class="g"><div class="gh"><div><h3>${esc(g[0])}</h3><div class="tags"><span class="t">${esc(g[1])}</span><span>${esc(g[2])}</span><span>${mins(g[3])} min</span></div></div><button class="addb" data-add="${esc(g[0])}" aria-label="Add ${esc(g[0])} to the set"><span class="long">Add to set</span><span class="short">Add</span></button></div><details class="how"${op}><summary>How to play</summary><p>${esc(g[4])}</p><p class="tip">Coach: ${esc(g[5])}</p></details></article>`).join(""):`<div class="empty">No games match “${esc(q)}”.</div>`};
 $("filt").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ft=b.dataset.f;save("ft",ft);drawF();drawLib()}});
 $("q").addEventListener("input",drawLib);
 const addGame=(n,b)=>{set.push({n,d:false});saveSet();drawSet();toast(`Added ${n} to the set (${set.length} game${set.length===1?"":"s"})`,"View set",()=>$("rosH").scrollIntoView({behavior:"smooth",block:"start"}));if(b){const h=b.innerHTML;b.textContent="Added ✓";setTimeout(()=>{b.innerHTML=h},1200)}};
@@ -433,17 +374,17 @@ $("grid").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if
 drawF();drawLib();
 const lo=load("libOpen",null);$("libD").open=lo===null?!matchMedia("(max-width:760px)").matches:lo;
 $("libD").addEventListener("toggle",()=>save("libOpen",$("libD").open));
-try{localStorage.removeItem("imp.notes")}catch(e){}
+try{localStorage.removeItem("imp.notes");localStorage.removeItem("imp.snd")}catch(e){}
 const typing=el=>el&&(el.tagName==="TEXTAREA"||(el.tagName==="INPUT"&&!/checkbox|radio|button|submit/.test(el.type)));
 document.addEventListener("focusin",e=>{if(typing(e.target))document.body.classList.add("typing")});
 document.addEventListener("focusout",()=>setTimeout(()=>{if(!typing(document.activeElement))document.body.classList.remove("typing")},50));
-const cardIO=new IntersectionObserver(es=>{for(const e of es)$("mbar").classList.toggle("cardvis",e.isIntersecting)},{threshold:.6});cardIO.observe($("sBig"));
+const cardIO=new IntersectionObserver(es=>{for(const e of es)$("mbar").classList.toggle("hide",e.isIntersecting)},{threshold:.6});cardIO.observe($("sBig"));
 function updNow(){const who=picked.length?picked.map(esc).join(", "):teams&&teams.length?teams.map((t,i)=>`Team ${i+1}: ${t.map(esc).join(", ")}`).join(" | "):"";$("mNow").innerHTML=(who?`<b>${who}</b> · `:"")+esc(cur.replace(/\n/g," · "))}
 $("newS").onclick=()=>{const d=$("nsD");try{d.showModal()}catch(e){d.setAttribute("open","")}};
 $("nsD").addEventListener("close",()=>{if($("nsD").returnValue!=="go")return;
  if($("nsC").checked)P.forEach(p=>p.c=0);if($("nsI").checked)P.forEach(p=>p.in=true);
  if($("nsT").checked)set.forEach(x=>x.d=false);
- picked=[];teams=null;hist=[];$("sHist").textContent="";saveP();drawP();saveSet();drawSet();outMsg(outDefault);saveNow();updNow();loadClock();toast("New session started")});
+ picked=[];teams=null;hist=[];$("sHist").textContent="";saveP();drawP();saveSet();drawSet();outMsg(outDefault);saveNow();updNow();toast("New session started")});
 updNow();
 booted=true;drawCats();
 /* install and offline */
