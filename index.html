@@ -189,14 +189,13 @@ textarea{width:100%;min-height:96px;resize:vertical}
    <div class="mut"><span class="long">Add the people in the room, then tap a name to sit them out. Picks favour whoever has played least tonight.</span><span class="short">Tap a name to sit someone out.</span></div>
    <div class="chips" id="chips"></div>
    <form class="add" id="addF"><label for="addN" class="mut" style="position:absolute;left:-9999px">Add player</label><input id="addN" placeholder="Add a player" autocomplete="off"><button>Add</button><button type="button" id="editP" aria-pressed="false">Edit list</button></form>
-   <div class="row" style="margin-top:12px"><button class="pri" data-pick="2">Pick 2</button><button data-pick="3">Pick 3</button><button data-pick="4">Pick 4</button><button id="split">Split into teams</button><select id="nTeams" aria-label="Number of teams"><option>2</option><option>3</option><option>4</option></select></div>
-   <div class="out" id="out"><h3>Who's up</h3><div class="mut">Pick players or split teams and they show here.</div></div>
+   <div class="out" id="out"><h3>Who's up</h3><div class="mut">Players for the game on stage show here.</div></div>
   </div>
   <div class="panel">
    <h2 id="rosH" style="scroll-margin-top:16px">Run of show</h2>
    <div class="mut"><span class="long">Tonight's set, in order. Tick a game off and the next one takes the stage.</span><span class="short">Tick a game off to load the next one. Drag the dots to reorder.</span></div>
    <ol class="show" id="show"></ol>
-   <div class="row"><button id="nextG" class="pri">Next game</button><button id="clrDone">Clear finished</button><button id="clrAll">Empty the set</button></div>
+   <div class="row"><button id="clrDone">Clear finished</button><button id="clrAll">Empty the set</button></div>
   </div>
  </div>
 </section>
@@ -359,7 +358,7 @@ let P=load("players",[]);
 if(Array.isArray(P)&&P.map(p=>p.n).join()==="Ana,Ben,Chidi,Dee,Eli,Fran,Gus,Hana"){P=[];save("players",P)}
 if(!Array.isArray(P))P=[];
 let pickedFor=typeof NOW.pickedFor==="string"?NOW.pickedFor:null,editing=false,gone=null,picked=Array.isArray(NOW.picked)?NOW.picked.filter(n=>P.some(p=>p.n===n)):[],teams=Array.isArray(NOW.teams)?NOW.teams:null;
-const outDefault=`<h3>Who's up</h3><div class="mut">Pick players or split teams and they show here.</div>`;
+const outDefault=`<h3>Who's up</h3><div class="mut">Players for the game on stage show here.</div>`;
 const needFor=n=>NEED[n]===undefined?"all":NEED[n];
 function autoPick(again){if(!curGame)return;const av=P.filter(p=>p.in),need=needFor(curGame);
  if(again&&pickedFor===curGame)P.forEach(p=>{if(picked.includes(p.n)&&p.c>0)p.c--});
@@ -375,10 +374,6 @@ $("chips").addEventListener("click",e=>{const t=e.target.closest("[data-t]"),x=e
 $("editP").onclick=()=>{editing=!editing;$("editP").textContent=editing?"Done":"Edit list";$("editP").setAttribute("aria-pressed",editing);drawP()};
 $("addF").addEventListener("submit",e=>{e.preventDefault();const v=$("addN").value.trim();if(!v)return;const ex=P.find(p=>p.n.toLowerCase()===v.toLowerCase());if(ex){toast(`${ex.n} is already on the list`);$("addN").select();return}P.push({n:v,in:true,c:0});saveP();drawP();$("addN").value=""});
 const outMsg=h=>{$("out").innerHTML=h};
-document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{const n=+b.dataset.pick,av=P.filter(p=>p.in);if(av.length<n){outMsg(`<h3>Not enough players</h3><div class="mut">Need ${n}, only ${av.length} in. Bring someone back or add a player.</div>`);return}
- const pick=shuf(av).sort((a,b)=>a.c-b.c).slice(0,n);pick.forEach(p=>p.c++);picked=pick.map(p=>p.n);teams=null;pickedFor=curGame;saveP();drawP();renderPick();saveNow();updNow();renderUp()});
-$("split").onclick=()=>{const k=+$("nTeams").value,av=shuf(P.filter(p=>p.in));if(av.length<k){outMsg(`<h3>Not enough players</h3><div class="mut">Need at least ${k}.</div>`);return}
- const T=Array.from({length:k},()=>[]);av.forEach((p,i)=>T[i%k].push(p.n));teams=T;picked=[];pickedFor=curGame;drawP();renderTeams();saveNow();updNow();renderUp()};
 $("out").addEventListener("click",e=>{if(e.target.id==="undo"&&gone){P.splice(Math.min(gone.i,P.length),0,gone.p);saveP();drawP();outMsg(`<h3>${esc(gone.p.n)} is back</h3>`);gone=null;return}if(e.target.id==="rc"){P.forEach(p=>p.c=0);picked=[];teams=null;saveP();drawP();saveNow();updNow();outMsg(`<h3>Counts reset</h3><div class="mut">Everyone starts at zero.</div>`)}});
 drawP();
 if(picked.length)renderPick();else if(teams&&teams.length)renderTeams();
@@ -418,7 +413,7 @@ const dragEnd=e=>{if(!dr||e.pointerId!==dr.id)return;cancelAnimationFrame(dr.raf
  setTimeout(()=>{const order=[...$("show").querySelectorAll("li[data-i]")].map(x=>+x.dataset.i);const moved=order.some((v,k)=>v!==k);if(moved){set=order.map(k=>set[k]);saveSet()}drawSet()},160)};
 $("show").addEventListener("pointerup",dragEnd);$("show").addEventListener("pointercancel",dragEnd);
 $("show").addEventListener("keydown",e=>{const g=e.target.closest(".grip");if(!g||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();const i=+g.dataset.grip,t=e.key==="ArrowUp"?i-1:i+1;if(t<0||t>=set.length)return;moveTo(i,t);const ng=$("show").querySelector(`[data-grip="${t}"]`);if(ng)ng.focus()});
-$("nextG").onclick=()=>{const s=set.find(x=>!x.d);if(!s){if(set.length)toast("Every game in the set is done");else toast("The set is empty","Browse games",browse);return}s.d=true;sfx("horn");saveSet();drawSet()};
+const nextGame=()=>{const s=set.find(x=>!x.d);if(!s){if(set.length)toast("Every game in the set is done");else toast("The set is empty","Browse games",browse);return}s.d=true;sfx("horn");saveSet();drawSet()};
 $("clrDone").onclick=()=>{set=set.filter(s=>!s.d);saveSet();drawSet()};
 $("clrAll").onclick=()=>{if($("clrAll").dataset.sure){set=[];saveSet();drawSet();delete $("clrAll").dataset.sure;$("clrAll").textContent="Empty the set"}else{$("clrAll").dataset.sure=1;$("clrAll").textContent="Tap again to empty";setTimeout(()=>{delete $("clrAll").dataset.sure;$("clrAll").textContent="Empty the set"},2500)}};
 drawSet();
@@ -466,7 +461,7 @@ const route=()=>{const su=location.hash==="#setup";document.body.classList.toggl
 const go=page=>{if(location.hash==="#"+page){route();scrollTo(0,0)}else location.hash=page};
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});route();
 $("editS").onclick=()=>{sfx("whoops");go("setup")};$("startS").onclick=()=>go("stage");
-$("upnext").addEventListener("click",e=>{if(e.target.closest("#upNext"))$("nextG").click();else if(e.target.closest("#upRepick"))autoPick(true)});
+$("upnext").addEventListener("click",e=>{if(e.target.closest("#upNext"))nextGame();else if(e.target.closest("#upRepick"))autoPick(true)});
 /* install and offline */
 let deferred=null,swOK=false;
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
