@@ -18,7 +18,7 @@ The app has two pages:
 - **Run of show**: tonight's set list in order. Ticking a game off puts the next one on stage and brings up its setup; while hosting, use Next game on the stage.
 - **Game library**: 24 games (warm-ups, short-form games and long-form structures), each with rules, player count, a suggested length and a side-coaching tip. Searchable and filterable.
 
-**Sound effects**: a cheering crowd for New session, a clown horn for Next game, a slide-whistle "whoops" for Edit session and a fart for New suggestion. They're generated in the browser (no audio files, so they work offline), and the speaker button in the header mutes them; the choice is remembered.
+**Sound effects**: a cheering crowd for New session, a clown horn for Next game, a slide-whistle "whoops" for Edit session and a fart for New suggestion (five kinds, picked at random and never the same twice in a row: classic, squeaker, trumpet, machine gun and slow deflate). They're generated in the browser (no audio files, so they work offline), and the speaker button in the header mutes them; the choice is remembered.
 
 **New session** resets play counts, sat-out players and ticked games for the next night, then opens session setup.
 

@@ -287,7 +287,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const load=(k,d)=>{try{const v=localStorage.getItem("imp."+k);return v?JSON.parse(v):d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem("imp."+k,JSON.stringify(v))}catch(e){}};
 /* sound effects */
-let ac=null,master=null,sfxOn=load("sfx",true)!==false;
+let lastFart=-1,ac=null,master=null,sfxOn=load("sfx",true)!==false;
 const actx=()=>{if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(ac.state==="suspended")ac.resume().catch(()=>{});return ac};
 const out=a=>{if(!master){master=a.createGain();master.gain.value=.8;const cp=a.createDynamicsCompressor();master.connect(cp).connect(a.destination)}return master};
 const noise=(a,sec)=>{const b=a.createBuffer(1,Math.ceil(a.sampleRate*sec),a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
@@ -309,12 +309,20 @@ const SFX={
  whoops(a,t){ // slide whistle falling
   const o=a.createOscillator(),g=a.createGain(),v=a.createOscillator(),vg=a.createGain();o.type="sine";o.frequency.setValueAtTime(1300,t);o.frequency.exponentialRampToValueAtTime(260,t+.6);
   v.frequency.value=9;vg.gain.value=18;v.connect(vg).connect(o.frequency);env(g,t,.3,.03,.42,.2);o.connect(g).connect(out(a));o.start(t);v.start(t);o.stop(t+.7);v.stop(t+.7)},
- fart(a,t){const dur=.55+Math.random()*.35,f=70+Math.random()*30;
-  const o=a.createOscillator();o.type="sawtooth";o.frequency.setValueAtTime(f*1.3,t);for(let i=1;i<=8;i++)o.frequency.linearRampToValueAtTime(f*(.8+Math.random()*.5),t+dur*i/8);
-  const lp=a.createBiquadFilter();lp.type="lowpass";lp.frequency.value=420;lp.Q.value=4;const g=a.createGain();env(g,t,.4,.04,dur*.6,dur*.36);
-  const fl=a.createOscillator(),fg=a.createGain();fl.type="square";fl.frequency.value=22+Math.random()*12;fg.gain.value=.12;fl.connect(fg).connect(g.gain);
-  const n=a.createBufferSource();n.buffer=noise(a,dur);const nl=a.createBiquadFilter();nl.type="lowpass";nl.frequency.value=300;const ng=a.createGain();ng.gain.value=.15;n.connect(nl).connect(ng).connect(g);
-  o.connect(lp).connect(g).connect(out(a));for(const x of [o,fl,n]){x.start(t);x.stop(t+dur)}}};
+ fart(a,t){const v=[0,1,2,3,4].filter(x=>x!==lastFart),k=v[Math.floor(Math.random()*v.length)];lastFart=k;
+  // one fart voice: pitch path, flutter speed, tone and length; the five presets below vary these
+  const voice=(t0,o)=>{const{dur,f,path,flut,type="sawtooth",lp=420,q=4,air=.15,peak=.4}=o;
+   const osc=a.createOscillator();osc.type=type;osc.frequency.setValueAtTime(f*path[0],t0);path.slice(1).forEach((m,i)=>osc.frequency.linearRampToValueAtTime(f*m*(.94+Math.random()*.12),t0+dur*(i+1)/(path.length-1)));
+   const lpf=a.createBiquadFilter();lpf.type="lowpass";lpf.frequency.value=lp;lpf.Q.value=q;const g=a.createGain();env(g,t0,peak,Math.min(.04,dur*.15),dur*.55,dur*.3);
+   const fl=a.createOscillator(),fg=a.createGain(),fm=a.createGain();fl.type="square";fl.frequency.value=flut;fm.gain.value=.7;fg.gain.value=.3;fl.connect(fg).connect(fm.gain);
+   const n=a.createBufferSource();n.buffer=noise(a,dur);const nl=a.createBiquadFilter();nl.type="lowpass";nl.frequency.value=lp*.8;const ng=a.createGain();ng.gain.value=air;n.connect(nl).connect(ng).connect(g);
+   osc.connect(lpf).connect(g).connect(fm).connect(out(a));for(const x of [osc,fl,n]){x.start(t0);x.stop(t0+dur+.02)}};
+  if(k===0)voice(t,{dur:.6+Math.random()*.3,f:75+Math.random()*25,path:[1.3,.9,1.1,.85,1.05,.8,.95,.85,.9],flut:24+Math.random()*10});                       // classic
+  else if(k===1)voice(t,{dur:.28+Math.random()*.1,f:210+Math.random()*50,path:[.8,1,1.15,1.35],flut:44,type:"square",lp:1400,q:6,air:.06,peak:.3});            // squeaker
+  else if(k===2)voice(t,{dur:.75+Math.random()*.2,f:118,path:[1.1,1,.95,.9,.86,.84,1.05],flut:30,type:"square",lp:900,q:8,air:.08,peak:.34});                   // trumpet
+  else if(k===3){let t0=t;const n=5+Math.floor(Math.random()*3);for(let i=0;i<n;i++){voice(t0,{dur:.05+Math.random()*.03,f:85+Math.random()*30,path:[1.1,.9],flut:30,lp:520,air:.2,peak:.5});t0+=.13+Math.random()*.05}} // machine gun
+  else{voice(t,{dur:1.3+Math.random()*.2,f:120,path:[1.15,1,.9,.8,.7,.62,.56,.5,.48],flut:12,lp:360,air:.18,peak:.36});voice(t+1.35,{dur:.18,f:70,path:[1,.8],flut:38,lp:420,air:.3,peak:.28})}} // slow deflate, then a sputter
+};
 const sfx=name=>{if(!sfxOn)return;const a=actx();if(!a)return;try{SFX[name](a,a.currentTime+.02)}catch(e){}};
 
 /* suggestions */
