@@ -76,6 +76,8 @@ body.setup .view-stage,body:not(.setup) .view-setup,body.setup .only-stage,body:
 body.setup .mbar{display:none}
 body:not(.setup) .stage{min-height:100svh}
 body:not(.setup){padding-bottom:0!important}
+.topr .sfxb{flex:0 0 auto!important;min-width:48px;padding:0 12px;display:inline-grid;place-items:center}
+.sfxb .x{display:none}.sfxb.off .w{display:none}.sfxb.off .x{display:inline}.sfxb.off{color:#ff9aa9}
 .topr button.pri{background:var(--blue);border-color:var(--blue);font-weight:700}
 .setuphead{padding-bottom:18px}.setuphead h2{font-size:clamp(26px,3vw,34px);color:#fff}.setuphead p{margin:6px 0 0;color:#f3d9de}
 .upnext{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;color:#f3d9de}
@@ -115,7 +117,7 @@ body{padding-bottom:84px}
 </style>
 <section class="band stage">
  <div class="wrap">
-  <div class="top"><div><h1>Yes, Anderer</h1><div class="sub">Improv session host</div></div><div class="topr"><p>Get suggestions, pick who goes up, keep the night moving.</p><div class="hbtn"><button id="inst" hidden>Install app</button><button id="editS" class="only-stage">Edit session</button><button id="startS" class="only-setup pri">Start the show</button><button id="newS">New session</button></div></div></div>
+  <div class="top"><div><h1>Yes, Anderer</h1><div class="sub">Improv session host</div></div><div class="topr"><p>Get suggestions, pick who goes up, keep the night moving.</p><div class="hbtn"><button id="sfxB" class="sfxb" aria-pressed="true" aria-label="Sound effects on. Tap to mute" title="Sound effects"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke-width="1.5"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button><button id="inst" hidden>Install app</button><button id="editS" class="only-stage">Edit session</button><button id="startS" class="only-setup pri">Start the show</button><button id="newS">New session</button></div></div></div>
   <dialog id="nsD" aria-labelledby="nsH">
    <form method="dialog" id="nsF">
     <h2 id="nsH">Start a new session</h2>
@@ -293,6 +295,36 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const load=(k,d)=>{try{const v=localStorage.getItem("imp."+k);return v?JSON.parse(v):d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem("imp."+k,JSON.stringify(v))}catch(e){}};
+/* sound effects */
+let ac=null,master=null,sfxOn=load("sfx",true)!==false;
+const actx=()=>{if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(ac.state==="suspended")ac.resume().catch(()=>{});return ac};
+const out=a=>{if(!master){master=a.createGain();master.gain.value=.8;const cp=a.createDynamicsCompressor();master.connect(cp).connect(a.destination)}return master};
+const noise=(a,sec)=>{const b=a.createBuffer(1,Math.ceil(a.sampleRate*sec),a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
+const env=(g,t,peak,att,hold,rel)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.setValueAtTime(peak,t+att+hold);g.gain.exponentialRampToValueAtTime(.001,t+att+hold+rel)};
+const SFX={
+ cheer(a,t){const dur=2.4;
+  // the crowd: band-passed noise that swells and flutters like many voices
+  const src=a.createBufferSource();src.buffer=noise(a,dur);const bp=a.createBiquadFilter();bp.type="bandpass";bp.frequency.value=1300;bp.Q.value=.6;
+  const g=a.createGain();env(g,t,.32,.35,1,1.05);const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=6.5;lg.gain.value=.1;lfo.connect(lg).connect(g.gain);
+  src.connect(bp).connect(g).connect(out(a));src.start(t);src.stop(t+dur);lfo.start(t);lfo.stop(t+dur);
+  // applause: short bright bursts
+  for(let i=0;i<28;i++){const ct=t+.12+Math.random()*1.9,c=a.createBufferSource();c.buffer=noise(a,.05);const hp=a.createBiquadFilter();hp.type="highpass";hp.frequency.value=1800;const cg=a.createGain();cg.gain.setValueAtTime(.1+Math.random()*.22,ct);cg.gain.exponentialRampToValueAtTime(.001,ct+.05);c.connect(hp).connect(cg).connect(out(a));c.start(ct)}
+  // a few rising "woo!"s
+  for(let i=0;i<5;i++){const st=t+.1+Math.random()*.8,o=a.createOscillator(),og=a.createGain(),f=420+Math.random()*350;o.type="triangle";o.frequency.setValueAtTime(f,st);o.frequency.linearRampToValueAtTime(f*1.6,st+.35);o.frequency.linearRampToValueAtTime(f*1.2,st+.9);env(og,st,.05,.1,.2,.7);o.connect(og).connect(out(a));o.start(st);o.stop(st+1.05)}},
+ horn(a,t){ // two nasal honks
+  for(const [d,len] of [[0,.2],[.28,.32]]){const s0=t+d,bp=a.createBiquadFilter(),g=a.createGain();bp.type="bandpass";bp.frequency.value=900;bp.Q.value=2;env(g,s0,.38,.02,len-.07,.05);
+   for(const [type,f] of [["sawtooth",420],["square",424]]){const o=a.createOscillator();o.type=type;o.frequency.setValueAtTime(f,s0);o.frequency.exponentialRampToValueAtTime(f*.86,s0+len);o.connect(bp);o.start(s0);o.stop(s0+len)}
+   bp.connect(g).connect(out(a))}},
+ whoops(a,t){ // slide whistle falling
+  const o=a.createOscillator(),g=a.createGain(),v=a.createOscillator(),vg=a.createGain();o.type="sine";o.frequency.setValueAtTime(1300,t);o.frequency.exponentialRampToValueAtTime(260,t+.6);
+  v.frequency.value=9;vg.gain.value=18;v.connect(vg).connect(o.frequency);env(g,t,.3,.03,.42,.2);o.connect(g).connect(out(a));o.start(t);v.start(t);o.stop(t+.7);v.stop(t+.7)},
+ fart(a,t){const dur=.55+Math.random()*.35,f=70+Math.random()*30;
+  const o=a.createOscillator();o.type="sawtooth";o.frequency.setValueAtTime(f*1.3,t);for(let i=1;i<=8;i++)o.frequency.linearRampToValueAtTime(f*(.8+Math.random()*.5),t+dur*i/8);
+  const lp=a.createBiquadFilter();lp.type="lowpass";lp.frequency.value=420;lp.Q.value=4;const g=a.createGain();env(g,t,.4,.04,dur*.6,dur*.36);
+  const fl=a.createOscillator(),fg=a.createGain();fl.type="square";fl.frequency.value=22+Math.random()*12;fg.gain.value=.12;fl.connect(fg).connect(g.gain);
+  const n=a.createBufferSource();n.buffer=noise(a,dur);const nl=a.createBiquadFilter();nl.type="lowpass";nl.frequency.value=300;const ng=a.createGain();ng.gain.value=.15;n.connect(nl).connect(ng).connect(g);
+  o.connect(lp).connect(g).connect(out(a));for(const x of [o,fl,n]){x.start(t);x.stop(t+dur)}}};
+const sfx=name=>{if(!sfxOn)return;const a=actx();if(!a)return;try{SFX[name](a,a.currentTime+.02)}catch(e){}};
 
 /* suggestions */
 const NOW=load("now",{})||{};
@@ -317,7 +349,7 @@ const gameSetup=()=>{const r=RECIPE[curGame];if(r===null)return [`${curGame} · 
 const newSug=()=>{if(cat==="Game"&&curGame){const g=gameSetup();if(g){show(g[0],g[1]);return}}const c=cat==="Anything"?rnd(Object.keys(S)):cat==="Game"?"Location":cat;show(c,draw(c))};
 const gameChanged=name=>{if(name===curGame)return;curGame=name||null;if(!booted){drawCats();return}if(curGame){cat="Game";save("cat",cat);drawCats();newSug();if(pickedFor!==curGame)autoPick()}else{drawCats()}};
 $("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;save("cat",cat);drawCats();newSug()});
-$("sGo").onclick=newSug;$("mSug").onclick=newSug;
+const sugTap=()=>{sfx("fart");newSug()};$("sGo").onclick=sugTap;$("mSug").onclick=sugTap;
 const low=t=>t.replace(/^(A|An|The) /,m=>m.toLowerCase());
 $("sCombo").onclick=()=>show("Full scene setup",`${draw("Relationship")} at ${low(draw("Location"))}, with ${low(draw("Object"))}`);
 drawCats();$("sMain").textContent=cur;$("sCat").textContent=catLabel(curC);$("sHist").textContent=histTxt();$("sBig").classList.toggle("multi",cur.includes("\n"));fit();
@@ -386,7 +418,7 @@ const dragEnd=e=>{if(!dr||e.pointerId!==dr.id)return;cancelAnimationFrame(dr.raf
  setTimeout(()=>{const order=[...$("show").querySelectorAll("li[data-i]")].map(x=>+x.dataset.i);const moved=order.some((v,k)=>v!==k);if(moved){set=order.map(k=>set[k]);saveSet()}drawSet()},160)};
 $("show").addEventListener("pointerup",dragEnd);$("show").addEventListener("pointercancel",dragEnd);
 $("show").addEventListener("keydown",e=>{const g=e.target.closest(".grip");if(!g||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();const i=+g.dataset.grip,t=e.key==="ArrowUp"?i-1:i+1;if(t<0||t>=set.length)return;moveTo(i,t);const ng=$("show").querySelector(`[data-grip="${t}"]`);if(ng)ng.focus()});
-$("nextG").onclick=()=>{const s=set.find(x=>!x.d);if(!s){if(set.length)toast("Every game in the set is done");else toast("The set is empty","Browse games",browse);return}s.d=true;saveSet();drawSet()};
+$("nextG").onclick=()=>{const s=set.find(x=>!x.d);if(!s){if(set.length)toast("Every game in the set is done");else toast("The set is empty","Browse games",browse);return}s.d=true;sfx("horn");saveSet();drawSet()};
 $("clrDone").onclick=()=>{set=set.filter(s=>!s.d);saveSet();drawSet()};
 $("clrAll").onclick=()=>{if($("clrAll").dataset.sure){set=[];saveSet();drawSet();delete $("clrAll").dataset.sure;$("clrAll").textContent="Empty the set"}else{$("clrAll").dataset.sure=1;$("clrAll").textContent="Tap again to empty";setTimeout(()=>{delete $("clrAll").dataset.sure;$("clrAll").textContent="Empty the set"},2500)}};
 drawSet();
@@ -423,15 +455,17 @@ $("newS").onclick=()=>{const d=$("nsD");try{d.showModal()}catch(e){d.setAttribut
 $("nsD").addEventListener("close",()=>{if($("nsD").returnValue!=="go")return;
  if($("nsC").checked)P.forEach(p=>p.c=0);if($("nsI").checked)P.forEach(p=>p.in=true);
  if($("nsT").checked)set.forEach(x=>x.d=false);
- picked=[];teams=null;pickedFor=null;hist=[];$("sHist").textContent="";saveP();drawP();saveSet();drawSet();outMsg(outDefault);if(curGame&&pickedFor!==curGame)autoPick();saveNow();updNow();started=false;save("started",false);go("setup");toast("New session started. Set up tonight's players and games.")});
+ picked=[];teams=null;pickedFor=null;hist=[];$("sHist").textContent="";saveP();drawP();saveSet();drawSet();outMsg(outDefault);if(curGame&&pickedFor!==curGame)autoPick();saveNow();updNow();started=false;save("started",false);go("setup");sfx("cheer");toast("New session started. Set up tonight's players and games.")});
 updNow();
 booted=true;drawCats();
+const paintSfx=()=>{const b=$("sfxB");b.classList.toggle("off",!sfxOn);b.setAttribute("aria-pressed",sfxOn);b.setAttribute("aria-label",sfxOn?"Sound effects on. Tap to mute":"Sound effects muted. Tap to turn on")};
+$("sfxB").onclick=()=>{sfxOn=!sfxOn;save("sfx",sfxOn);paintSfx();toast(sfxOn?"Sound effects on":"Sound effects muted")};paintSfx();
 /* pages */
 let started=load("started",false)===true;
 const route=()=>{const su=location.hash==="#setup";document.body.classList.toggle("setup",su);if(!su&&set.length&&!started){started=true;save("started",true)}$("startS").textContent=started?"Back to show":"Start the show"};
 const go=page=>{if(location.hash==="#"+page){route();scrollTo(0,0)}else location.hash=page};
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});route();
-$("editS").onclick=()=>go("setup");$("startS").onclick=()=>go("stage");
+$("editS").onclick=()=>{sfx("whoops");go("setup")};$("startS").onclick=()=>go("stage");
 $("upnext").addEventListener("click",e=>{if(e.target.closest("#upNext"))$("nextG").click();else if(e.target.closest("#upRepick"))autoPick(true)});
 /* install and offline */
 let deferred=null,swOK=false;
