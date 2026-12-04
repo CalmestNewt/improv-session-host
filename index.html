@@ -117,7 +117,7 @@ body{padding-bottom:84px}
 </style>
 <section class="band stage">
  <div class="wrap">
-  <div class="top"><div><h1>Yes, Anderer</h1><div class="sub">Improv session host</div></div><div class="topr"><p>Get suggestions, pick who goes up, keep the night moving.</p><div class="hbtn"><button id="sfxB" class="sfxb" aria-pressed="true" aria-label="Sound effects on. Tap to mute" title="Sound effects"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke-width="1.5"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button><button id="inst" hidden>Install app</button><button id="editS" class="only-stage">Edit session</button><button id="startS" class="only-setup pri">Start the show</button><button id="newS">New session</button></div></div></div>
+  <div class="top"><div><h1>Yes, Anderer</h1><div class="sub">Improv session host</div></div><div class="topr"><p>Get suggestions, pick who goes up, keep the night moving.</p><div class="hbtn"><button id="sfxB" class="sfxb" aria-pressed="true" aria-label="Sound effects on. Tap to mute" title="Sound effects"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke-width="1.5"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button><button id="editS" class="only-stage">Edit session</button><button id="startS" class="only-setup pri">Start the show</button><button id="newS">New session</button></div></div></div>
   <dialog id="nsD" aria-labelledby="nsH">
    <form method="dialog" id="nsF">
     <h2 id="nsH">Start a new session</h2>
@@ -151,10 +151,10 @@ body{padding-bottom:84px}
 .chip{display:inline-flex;align-items:center;border-radius:999px;border:1.5px solid var(--line);background:var(--card)}
 .chip.off{opacity:.45}.chip.off .nm b{text-decoration:line-through}
 .chip.picked{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
-.chip .nm{border:0;background:none;border-radius:999px;min-height:48px;padding:6px 16px;display:inline-flex;gap:8px;align-items:center}
+.chip .nm{border:0;background:none;border-radius:999px 0 0 999px;min-height:48px;padding:6px 4px 6px 16px;display:inline-flex;gap:8px;align-items:center}
 .chip .nm b{font-weight:500}.chip small{color:var(--mut);font-variant-numeric:tabular-nums;font-size:13px}
-.chip .x{border:0;border-left:1.5px solid var(--line);border-radius:0 999px 999px 0;min-height:48px;min-width:52px;padding:0 18px;background:none;color:var(--red);font-size:17px}
-.chips.edit .chip{border-color:var(--red)}
+.chip .x{border:0;border-radius:0 999px 999px 0;min-height:48px;min-width:40px;padding:0 14px 0 8px;background:none;color:var(--mut);font-size:13px;line-height:1}
+.chip .x:hover,.chip .x:focus-visible{color:var(--red)}
 .add{display:flex;gap:8px;margin-bottom:6px}.add input{flex:1}
 .out{border-radius:14px;padding:16px;background:color-mix(in srgb,var(--blue) 9%,var(--bg));border:1.5px solid color-mix(in srgb,var(--blue) 40%,var(--line));margin-top:14px;min-height:72px}
 .out h3{font-size:20px;margin-bottom:4px}
@@ -188,7 +188,7 @@ textarea{width:100%;min-height:96px;resize:vertical}
    <h2>Players</h2>
    <div class="mut"><span class="long">Add the people in the room, then tap a name to sit them out. Picks favour whoever has played least tonight.</span><span class="short">Tap a name to sit someone out.</span></div>
    <div class="chips" id="chips"></div>
-   <form class="add" id="addF"><label for="addN" class="mut" style="position:absolute;left:-9999px">Add player</label><input id="addN" placeholder="Add a player" autocomplete="off"><button>Add</button><button type="button" id="editP" aria-pressed="false">Edit list</button></form>
+   <form class="add" id="addF"><label for="addN" class="mut" style="position:absolute;left:-9999px">Add player</label><input id="addN" placeholder="Add a player" autocomplete="off"><button>Add</button></form>
    <div class="out" id="out"><h3>Who's up</h3><div class="mut">Players for the game on stage show here.</div></div>
   </div>
   <div class="panel">
@@ -360,9 +360,9 @@ function autoPick(again){if(!curGame)return;const av=P.filter(p=>p.in),need=need
 const renderPick=()=>outMsg(`<h3>${picked.map(esc).join(", ")}</h3><div class="mut">Up for the next scene. Tap Reset counts to even things out again.</div><div class="row" style="margin-top:10px"><button id="rc">Reset counts</button></div>`);
 const renderTeams=()=>outMsg(`<h3>${teams.length} teams</h3><div class="teams">${teams.map((t,i)=>`<div><b>Team ${i+1}</b><div>${t.map(esc).join(", ")}</div></div>`).join("")}</div>`);
 const saveP=()=>save("players",P);
-const drawP=()=>{$("chips").classList.toggle("edit",editing);$("chips").innerHTML=P.length?P.map((p,i)=>`<span class="chip${p.in?"":" off"}${picked.includes(p.n)?" picked":""}"><button class="nm" data-t="${i}" aria-pressed="${p.in}" aria-label="${esc(p.n)}, ${p.in?"in":"sitting out"}, played ${p.c}"><b>${esc(p.n)}</b>${p.c?`<small>played ${p.c}</small>`:""}</button>${editing?`<button class="x" data-x="${i}" aria-label="Remove ${esc(p.n)}">✕</button>`:""}</span>`).join(""):`<div class="empty">No players yet. Add the people in the room.</div>`};
-$("chips").addEventListener("click",e=>{const t=e.target.closest("[data-t]"),x=e.target.closest("[data-x]");if(t){P[t.dataset.t].in=!P[t.dataset.t].in}if(x){const i=+x.dataset.x;gone={p:P[i],i};P.splice(i,1);outMsg(`<h3>Removed ${esc(gone.p.n)}</h3><div class="row" style="margin-top:8px"><button id="undo">Undo</button></div>`)}saveP();drawP()});
-$("editP").onclick=()=>{editing=!editing;$("editP").textContent=editing?"Done":"Edit list";$("editP").setAttribute("aria-pressed",editing);drawP()};
+const drawP=()=>{$("chips").innerHTML=P.length?P.map((p,i)=>`<span class="chip${p.in?"":" off"}${picked.includes(p.n)?" picked":""}"><button class="nm" data-t="${i}" aria-pressed="${p.in}" aria-label="${esc(p.n)}, ${p.in?"in":"sitting out"}, played ${p.c}"><b>${esc(p.n)}</b>${p.c?`<small>played ${p.c}</small>`:""}</button><button class="x" data-x="${i}" aria-label="Remove ${esc(p.n)}">✕</button></span>`).join(""):`<div class="empty">No players yet. Add the people in the room.</div>`};
+$("chips").addEventListener("click",e=>{const t=e.target.closest("[data-t]"),x=e.target.closest("[data-x]");if(t){P[t.dataset.t].in=!P[t.dataset.t].in}if(x){const i=+x.dataset.x,pl=P[i],wasPicked=picked.includes(pl.n);P.splice(i,1);if(wasPicked){picked=picked.filter(n=>n!==pl.n);saveNow();updNow();renderUp();if(picked.length)renderPick();else outMsg(outDefault)}
+  toast(`Removed ${pl.n}`,"Undo",()=>{P.splice(Math.min(i,P.length),0,pl);if(wasPicked&&!picked.includes(pl.n)){picked.push(pl.n);saveNow();updNow();renderUp();renderPick()}saveP();drawP()})}saveP();drawP()});
 $("addF").addEventListener("submit",e=>{e.preventDefault();const v=$("addN").value.trim();if(!v)return;const ex=P.find(p=>p.n.toLowerCase()===v.toLowerCase());if(ex){toast(`${ex.n} is already on the list`);$("addN").select();return}P.push({n:v,in:true,c:0});saveP();drawP();$("addN").value=""});
 const outMsg=h=>{$("out").innerHTML=h};
 $("out").addEventListener("click",e=>{if(e.target.id==="undo"&&gone){P.splice(Math.min(gone.i,P.length),0,gone.p);saveP();drawP();outMsg(`<h3>${esc(gone.p.n)} is back</h3>`);gone=null;return}if(e.target.id==="rc"){P.forEach(p=>p.c=0);picked=[];teams=null;saveP();drawP();saveNow();updNow();outMsg(`<h3>Counts reset</h3><div class="mut">Everyone starts at zero.</div>`)}});
@@ -454,15 +454,8 @@ const go=page=>{if(location.hash==="#"+page){route();scrollTo(0,0)}else location
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});route();
 $("editS").onclick=()=>{sfx("whoops");go("setup")};$("startS").onclick=()=>go("stage");
 $("upnext").addEventListener("click",e=>{if(e.target.closest("#upNext"))nextGame();else if(e.target.closest("#upRepick"))autoPick(true)});
-/* install and offline */
-let deferred=null,swOK=false;
-const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
-const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-const showInst=()=>{$("inst").hidden=standalone()||!(deferred||(ios&&swOK))};
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;showInst()});
-addEventListener("appinstalled",()=>{deferred=null;showInst();toast("Installed. Open Yes, Anderer from your home screen.")});
-$("inst").onclick=()=>{if(deferred){const d=deferred;deferred=null;d.prompt();Promise.resolve(d.userChoice).catch(()=>{}).then(showInst)}else if(ios)toast("In Safari, tap Share, then Add to Home Screen")};
-try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").then(r=>{swOK=true;showInst();const w=r.installing;if(w&&!had)w.addEventListener("statechange",()=>{if(w.state==="activated")toast("Saved for offline use")})}).catch(()=>{})}}catch(e){}
+/* offline */
+try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").then(r=>{const w=r.installing;if(w&&!had)w.addEventListener("statechange",()=>{if(w.state==="activated")toast("Saved for offline use")})}).catch(()=>{})}}catch(e){}
 }
 </script>
 </body>

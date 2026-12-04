@@ -14,7 +14,7 @@ The app has two pages:
 
 - **Suggestions**: random locations, relationships, occupations, objects, emotions, first lines and genres (every item comes up once before any repeat), and a one-tap full scene setup. A bar pinned to the bottom of the screen shows who's up and the current suggestion whenever the card is scrolled away.
 - **Setups that fit the game**: when a game from the run of show is on stage, the card switches to a "For [game]" setup with exactly what that game needs (Party Quirks gets a party and three guest quirks, Expert Panel a subject, Emotional Rollercoaster a relationship, a location and five emotions to call, long-form a single word) and says what to ask the audience for. Warm-ups that need nothing say so.
-- **Players**: a roster you can sit people out of, with undo when removing a player. Players are picked automatically for each game (see Stage above).
+- **Players**: a roster you can sit people out of (tap a name) or remove (tap its ✕, with undo). Players are picked automatically for each game (see Stage above).
 - **Run of show**: tonight's set list in order. Ticking a game off puts the next one on stage and brings up its setup; while hosting, use Next game on the stage.
 - **Game library**: 24 warm-ups, short-form games and long-form structures, each with rules, player count, a suggested length and a side-coaching tip. Searchable and filterable.
 
@@ -29,8 +29,8 @@ The roster, set list, current picks and settings are saved in the browser's loca
 On the live site (https://calmestnewt.github.io/improv-session-host/) the app saves itself for offline use on the first visit, so it keeps working in rooms with no signal.
 
 - **iPhone or iPad (Safari):** tap Share, then **Add to Home Screen**.
-- **Android (Chrome):** tap **Install app** in the header, or use the browser menu's **Install app**.
-- **Desktop Chrome or Edge:** tap **Install app** in the header, or the install icon in the address bar.
+- **Android (Chrome):** open the browser menu and choose **Install app** (or **Add to Home screen**).
+- **Desktop Chrome or Edge:** click the install icon in the address bar.
 
 The installed app keeps its own players and set list, separate from the browser tab's.
 
