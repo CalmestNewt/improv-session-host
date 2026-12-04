@@ -20,7 +20,7 @@
    PICTURE the stage band: suggestion card in the spotlight, with the run of show and players below
    COLOUR curtain red ground band, white house, ink; gaffer-tape blue accent for picks and live states
    TYPE Alfa Slab One (playbill) + Work Sans
-   LAYOUT stage band full width (card | timer), then players | run of show, then game library; one column under 600px */
+   LAYOUT two pages: stage (up-next strip, suggestion card) and session setup (players | run of show, game library); one column under 600px */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#17121a,#f3eff2);--mut:light-dark(#5f5763,#b2a9b0);--red:#b0122c;--red2:#6d0717;--blue:#1f6bff;--line:light-dark(#e4dee2,#2f2a31);--card:light-dark(#f7f3f5,#1c181e);--spot:#fff8e8}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -49,7 +49,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .top h1{font-size:clamp(30px,4.4vw,48px)}
 .top p{margin:0;color:#f3d9de;font-size:15px;max-width:30em}
 .top .sub{color:#f3d9de;font-size:clamp(17px,1.8vw,20px);font-weight:500;margin-top:6px}
-.deck{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-bottom:14px}
+.deck{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-bottom:14px}
 .sug{background:var(--spot);color:#1a1218;border-radius:16px;padding:18px 22px;box-shadow:0 14px 0 -6px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px}
 .sug .big{height:clamp(84px,8.5vw,118px);overflow:hidden;display:flex;align-items:center}
 .sug .big.multi{height:clamp(140px,11.5vw,166px)}
@@ -72,6 +72,20 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 @media(max-width:600px){.long{display:none}.short{display:inline}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .topr{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+body.setup .view-stage,body:not(.setup) .view-setup,body.setup .only-stage,body:not(.setup) .only-setup{display:none!important}
+body.setup .mbar{display:none}
+body:not(.setup) .stage{min-height:100svh}
+body:not(.setup){padding-bottom:0!important}
+.topr button.pri{background:var(--blue);border-color:var(--blue);font-weight:700}
+.setuphead{padding-bottom:18px}.setuphead h2{font-size:clamp(26px,3vw,34px);color:#fff}.setuphead p{margin:6px 0 0;color:#f3d9de}
+.upnext{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;color:#f3d9de}
+.uq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0}
+.ulab{font-size:14px;color:#c9aab2}
+.uq b{color:#fff;font-size:18px;margin-right:12px}
+.uchip{padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:14px;white-space:nowrap}
+.umore{font-size:14px;color:#c9aab2;white-space:nowrap}
+.upnext button{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.35);flex:none}
+.upnext button.pri{background:var(--blue);border-color:var(--blue);font-weight:700}
 .hbtn{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .topr button{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.35)}
 dialog{border:0;border-radius:16px;padding:24px;width:min(440px,calc(100% - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
@@ -81,7 +95,7 @@ dialog h2{font-size:26px;margin-bottom:6px}
 dialog .row{margin-top:14px}
 @media(max-height:520px){dialog{padding:14px 20px;max-height:calc(100% - 16px)}dialog h2{font-size:20px}dialog .mut{display:none}#nsF{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}#nsF h2,#nsF .row{grid-column:1/-1}dialog .row{margin-top:8px;position:sticky;bottom:0;background:var(--bg)}}
 .row{display:flex;flex-wrap:wrap;gap:8px}
-@media(max-width:760px){.deck{grid-template-columns:minmax(0,1fr)}.stage{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,240,200,.25),transparent 70%),#2a0a12}.sug{padding:14px 16px;gap:10px}.sug .big{height:88px}.sug .big.multi{height:152px}.cats{gap:6px}.cats button{padding:6px 12px}.acts button{flex:1 1 auto}.top p{display:none}.top{align-items:flex-start;flex-wrap:nowrap}}
+@media(max-width:760px){.deck{grid-template-columns:minmax(0,1fr)}.stage{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,240,200,.25),transparent 70%),#2a0a12}.sug{padding:14px 16px;gap:10px}.sug .big{height:88px}.sug .big.multi{height:152px}.cats{gap:6px}.cats button{padding:6px 12px}.acts button{flex:1 1 auto}.top p{display:none}.top{align-items:flex-start;flex-wrap:wrap}.topr{width:100%;align-items:stretch}.hbtn{justify-content:flex-start}.hbtn button{flex:1 1 auto}}
 body{padding-bottom:84px}
 .mbar{display:flex;flex-wrap:wrap;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:8px 12px;align-items:center;padding:10px max(16px,calc((100% - 1240px)/2)) calc(10px + env(safe-area-inset-bottom,0px));background:#140a0e;color:#fff;border-top:2px solid #3a1c24;transition:transform .2s}
 .mbar.hide,body.typing .mbar{transform:translateY(110%)}
@@ -97,7 +111,7 @@ body{padding-bottom:84px}
 </style>
 <section class="band stage">
  <div class="wrap">
-  <div class="top"><div><h1>Yes, Anderer</h1><div class="sub">Improv session host</div></div><div class="topr"><p>Get suggestions, pick who goes up, keep the night moving.</p><div class="hbtn"><button id="inst" hidden>Install app</button><button id="newS">New session</button></div></div></div>
+  <div class="top"><div><h1>Yes, Anderer</h1><div class="sub">Improv session host</div></div><div class="topr"><p>Get suggestions, pick who goes up, keep the night moving.</p><div class="hbtn"><button id="inst" hidden>Install app</button><button id="editS" class="only-stage">Edit session</button><button id="startS" class="only-setup pri">Start the show</button><button id="newS">New session</button></div></div></div>
   <dialog id="nsD" aria-labelledby="nsH">
    <form method="dialog" id="nsF">
     <h2 id="nsH">Start a new session</h2>
@@ -108,7 +122,9 @@ body{padding-bottom:84px}
     <div class="row"><button class="pri" value="go">Start new session</button><button value="cancel">Cancel</button></div>
    </form>
   </dialog>
-  <div class="deck">
+  <div class="setuphead only-setup"><h2>Session setup</h2><p>Add tonight's players and build the run of show, then start the show.</p></div>
+  <div class="deck view-stage">
+   <div class="upnext" id="upnext" aria-live="polite"></div>
    <div class="sug">
     <div class="big" id="sBig"><span id="sTxt" aria-live="polite"><span class="cat" id="sCat"></span><span id="sMain">A laundromat at 3 a.m.</span></span></div>
     <div class="cats" id="cats"></div>
@@ -160,7 +176,7 @@ body.dragging{user-select:none;-webkit-user-select:none}body.dragging .mbar{tran
 textarea{width:100%;min-height:96px;resize:vertical}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band">
+<section class="band view-setup">
  <div class="wrap two">
   <div class="panel">
    <h2>Players</h2>
@@ -168,7 +184,7 @@ textarea{width:100%;min-height:96px;resize:vertical}
    <div class="chips" id="chips"></div>
    <form class="add" id="addF"><label for="addN" class="mut" style="position:absolute;left:-9999px">Add player</label><input id="addN" placeholder="Add a player" autocomplete="off"><button>Add</button><button type="button" id="editP" aria-pressed="false">Edit list</button></form>
    <div class="row" style="margin-top:12px"><button class="pri" data-pick="2">Pick 2</button><button data-pick="3">Pick 3</button><button data-pick="4">Pick 4</button><button id="split">Split into teams</button><select id="nTeams" aria-label="Number of teams"><option>2</option><option>3</option><option>4</option></select></div>
-   <div class="out" id="out"><h3>Up next</h3><div class="mut">Pick players or split teams and they show here.</div></div>
+   <div class="out" id="out"><h3>Who's up</h3><div class="mut">Pick players or split teams and they show here.</div></div>
   </div>
   <div class="panel">
    <h2 id="rosH" style="scroll-margin-top:16px">Run of show</h2>
@@ -205,7 +221,7 @@ summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-ra
 .how p+p{margin-top:6px}
 @media(max-width:600px){.g{padding:12px 14px;gap:4px}.grid{gap:10px}}
 </style>
-<section class="band lib">
+<section class="band lib view-setup">
  <details class="wrap" id="libD" open>
   <summary><h2>Game library</h2><span class="mut">33 warm-ups, short-form games and long-form structures, each with a coaching note. Tap to open or close.</span></summary>
   <div class="libhead"><div class="filt" id="filt"></div></div>
@@ -306,7 +322,7 @@ let P=load("players",[]);
 if(Array.isArray(P)&&P.map(p=>p.n).join()==="Ana,Ben,Chidi,Dee,Eli,Fran,Gus,Hana"){P=[];save("players",P)}
 if(!Array.isArray(P))P=[];
 let editing=false,gone=null,picked=Array.isArray(NOW.picked)?NOW.picked.filter(n=>P.some(p=>p.n===n)):[],teams=Array.isArray(NOW.teams)?NOW.teams:null;
-const outDefault=`<h3>Up next</h3><div class="mut">Pick players or split teams and they show here.</div>`;
+const outDefault=`<h3>Who's up</h3><div class="mut">Pick players or split teams and they show here.</div>`;
 const renderPick=()=>outMsg(`<h3>${picked.map(esc).join(", ")}</h3><div class="mut">Up for the next scene. Tap Reset counts to even things out again.</div><div class="row" style="margin-top:10px"><button id="rc">Reset counts</button></div>`);
 const renderTeams=()=>outMsg(`<h3>${teams.length} teams</h3><div class="teams">${teams.map((t,i)=>`<div><b>Team ${i+1}</b><div>${t.map(esc).join(", ")}</div></div>`).join("")}</div>`);
 const saveP=()=>save("players",P);
@@ -329,7 +345,7 @@ let set=load("set",[]);
 if(!Array.isArray(set))set=[];
 if(set.map(x=>x.n).join()==="Zip Zap Zop,Word at a Time,Freeze Tag,Party Quirks,Montage"){set=[];save("set",set)}
 const saveSet=()=>save("set",set);
-const drawSet=()=>{const now=set.findIndex(s=>!s.d);gameChanged(now>=0?set[now].n:null);$("show").innerHTML=set.length?set.map((s,i)=>{const g=byName(s.n)||[s.n,"","",5];return`<li class="${s.d?"done":""}${i===now?" now":""}" data-i="${i}"><button class="grip" data-grip="${i}" aria-label="Reorder ${esc(g[0])}. Drag, or use the arrow keys"><svg viewBox="0 0 12 20" width="12" height="20" aria-hidden="true" fill="currentColor"><circle cx="3" cy="4" r="1.8"/><circle cx="9" cy="4" r="1.8"/><circle cx="3" cy="10" r="1.8"/><circle cx="9" cy="10" r="1.8"/><circle cx="3" cy="16" r="1.8"/><circle cx="9" cy="16" r="1.8"/></svg></button><label class="tick"><input type="checkbox" class="ck" id="ck${i}" data-ck="${i}" ${s.d?"checked":""}><span><span class="nm">${esc(g[0])}</span>${SHORT[g[0]]?`<span class="desc">${esc(SHORT[g[0]])}</span>`:""}<span class="meta">${esc(g[1])} · <span class="nw">${esc(g[2])}</span> · <span class="nw">${mins(g[3])} min</span>${i===now?` · <span class="nw">on stage</span>`:""}</span></span></label><div class="act"><button data-up="${i}" aria-label="Move ${esc(g[0])} up" ${i===0?"disabled":""}>↑</button><button data-dn="${i}" aria-label="Move ${esc(g[0])} down" ${i===set.length-1?"disabled":""}>↓</button><button data-rm="${i}" aria-label="Remove ${esc(g[0])}">✕</button></div></li>`}).join(""):`<li class="empty" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><span>The set is empty.</span><button id="browse">Browse games</button></li>`;syncAdd()};
+const drawSet=()=>{const now=set.findIndex(s=>!s.d);gameChanged(now>=0?set[now].n:null);$("show").innerHTML=set.length?set.map((s,i)=>{const g=byName(s.n)||[s.n,"","",5];return`<li class="${s.d?"done":""}${i===now?" now":""}" data-i="${i}"><button class="grip" data-grip="${i}" aria-label="Reorder ${esc(g[0])}. Drag, or use the arrow keys"><svg viewBox="0 0 12 20" width="12" height="20" aria-hidden="true" fill="currentColor"><circle cx="3" cy="4" r="1.8"/><circle cx="9" cy="4" r="1.8"/><circle cx="3" cy="10" r="1.8"/><circle cx="9" cy="10" r="1.8"/><circle cx="3" cy="16" r="1.8"/><circle cx="9" cy="16" r="1.8"/></svg></button><label class="tick"><input type="checkbox" class="ck" id="ck${i}" data-ck="${i}" ${s.d?"checked":""}><span><span class="nm">${esc(g[0])}</span>${SHORT[g[0]]?`<span class="desc">${esc(SHORT[g[0]])}</span>`:""}<span class="meta">${esc(g[1])} · <span class="nw">${esc(g[2])}</span> · <span class="nw">${mins(g[3])} min</span>${i===now?` · <span class="nw">on stage</span>`:""}</span></span></label><div class="act"><button data-up="${i}" aria-label="Move ${esc(g[0])} up" ${i===0?"disabled":""}>↑</button><button data-dn="${i}" aria-label="Move ${esc(g[0])} down" ${i===set.length-1?"disabled":""}>↓</button><button data-rm="${i}" aria-label="Remove ${esc(g[0])}">✕</button></div></li>`}).join(""):`<li class="empty" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><span>The set is empty.</span><button id="browse">Browse games</button></li>`;syncAdd();renderUp()};
 $("show").addEventListener("change",e=>{const i=e.target.dataset.ck;if(i!=null){set[i].d=e.target.checked;saveSet();drawSet()}});
 $("show").addEventListener("click",e=>{const u=e.target.closest("[data-up]"),d=e.target.closest("[data-dn]"),r=e.target.closest("[data-rm]");
  if(u&&+u.dataset.up>0){const i=+u.dataset.up;[set[i-1],set[i]]=[set[i],set[i-1]]}
@@ -373,6 +389,11 @@ $("filt").addEventListener("click",e=>{const b=e.target.closest("button");if(b){
 $("q").addEventListener("input",drawLib);
 const addGame=n=>{set.push({n,d:false});saveSet();drawSet();toast(`Added ${n} to the set (${set.length} game${set.length===1?"":"s"})`,"View set",()=>$("rosH").scrollIntoView({behavior:"smooth",block:"start"}))};
 const removeGame=n=>{const before=set.slice();set=set.filter(x=>x.n!==n);saveSet();drawSet();toast(`Removed ${n} from the set`,"Undo",()=>{set=before;saveSet();drawSet()})};
+function renderUp(){const el=$("upnext");if(!el)return;const now=set.findIndex(x=>!x.d);
+ if(!set.length){el.innerHTML=`<span>No games in the run of show yet.</span><button data-go="setup">Set up the session</button>`;return}
+ if(now<0){el.innerHTML=`<span>All ${set.length} game${set.length===1?"":"s"} done.</span><button data-go="setup">Edit session</button>`;return}
+ const rest=set.slice(now+1).filter(x=>!x.d),few=rest.slice(0,3);
+ el.innerHTML=`<div class="uq"><span class="ulab">Now</span><b>${esc(set[now].n)}</b>${few.length?`<span class="ulab">Up next</span>${few.map(x=>`<span class="uchip">${esc(x.n)}</span>`).join("")}${rest.length>3?`<span class="umore">+${rest.length-3} more</span>`:""}`:`<span class="umore">Last game in the set</span>`}</div><button class="pri" id="upNext">Next game</button>`}
 function syncAdd(){for(const b of document.querySelectorAll("#grid .addb")){const n=b.dataset.add,inSet=set.some(x=>x.n===n);b.classList.toggle("rm",inSet);b.setAttribute("aria-label",`${inSet?"Remove":"Add"} ${n} ${inSet?"from":"to"} the set`);b.innerHTML=inSet?'<span class="long">Remove from set</span><span class="short">Remove</span>':'<span class="long">Add to set</span><span class="short">Add</span>'}}
 $("grid").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const n=b.dataset.add;if(set.some(x=>x.n===n))removeGame(n);else addGame(n)});
 drawF();drawLib();
@@ -388,9 +409,15 @@ $("newS").onclick=()=>{const d=$("nsD");try{d.showModal()}catch(e){d.setAttribut
 $("nsD").addEventListener("close",()=>{if($("nsD").returnValue!=="go")return;
  if($("nsC").checked)P.forEach(p=>p.c=0);if($("nsI").checked)P.forEach(p=>p.in=true);
  if($("nsT").checked)set.forEach(x=>x.d=false);
- picked=[];teams=null;hist=[];$("sHist").textContent="";saveP();drawP();saveSet();drawSet();outMsg(outDefault);saveNow();updNow();toast("New session started")});
+ picked=[];teams=null;hist=[];$("sHist").textContent="";saveP();drawP();saveSet();drawSet();outMsg(outDefault);saveNow();updNow();go("setup");toast("New session started. Set up tonight's players and games.")});
 updNow();
 booted=true;drawCats();
+/* pages */
+const route=()=>{document.body.classList.toggle("setup",location.hash==="#setup")};
+const go=page=>{if(location.hash==="#"+page){route();scrollTo(0,0)}else location.hash=page};
+addEventListener("hashchange",()=>{route();scrollTo(0,0)});route();
+$("editS").onclick=()=>go("setup");$("startS").onclick=()=>go("stage");
+$("upnext").addEventListener("click",e=>{if(e.target.closest("[data-go]"))go("setup");else if(e.target.closest("#upNext"))$("nextG").click()});
 /* install and offline */
 let deferred=null,swOK=false;
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;

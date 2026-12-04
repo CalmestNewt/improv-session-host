@@ -6,13 +6,19 @@ A single-page web app for running improv sessions, rehearsals and classes.
 
 ## Features
 
+The app has two pages:
+
+- **Stage**: an up-next strip with the game on stage, the next few games in the run of show and a Next game button, above the suggestion card. This is what you use while hosting.
+- **Session setup**: players, the run of show and the game library. **Edit session** in the header opens it, **Start the show** goes back to the stage, and starting a **New session** lands here. The browser's back button moves between the two.
+
+
 - **Suggestions**: random locations, relationships, occupations, objects, emotions, first lines and genres (every item comes up once before any repeat), and a one-tap full scene setup. A bar pinned to the bottom of the screen shows who's up and the current suggestion whenever the card is scrolled away.
 - **Setups that fit the game**: when a game from the run of show is on stage, the card switches to a "For [game]" setup with exactly what that game needs (Party Quirks gets a party and three guest quirks, Expert Panel a subject, Emotional Rollercoaster a relationship, a location and five emotions to call, long-form a single word) and says what to ask the audience for. Warm-ups that need nothing say so.
 - **Players**: a roster you can sit people out of, fair picks that favour whoever has played least, random team splits, and undo when removing a player.
 - **Run of show**: tonight's set list in order. Ticking a game off puts the next one on stage and brings up its setup.
 - **Game library**: 33 warm-ups, short-form games and long-form structures, each with rules, player count, a suggested length and a side-coaching tip. Searchable and filterable.
 
-**New session** resets play counts, sat-out players and ticked games for the next night.
+**New session** resets play counts, sat-out players and ticked games for the next night, then opens session setup.
 
 The roster, set list, current picks and settings are saved in the browser's localStorage on that device.
 
