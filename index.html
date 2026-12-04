@@ -161,9 +161,6 @@ body{padding-bottom:84px}
 .chip .x{border:0;border-radius:0 999px 999px 0;min-height:48px;min-width:40px;padding:0 14px 0 8px;background:none;color:var(--mut);font-size:13px;line-height:1}
 .chip .x:hover,.chip .x:focus-visible{color:var(--red)}
 .add{display:flex;gap:8px;margin-bottom:6px}.add input{flex:1}
-.out{border-radius:14px;padding:16px;background:color-mix(in srgb,var(--blue) 9%,var(--bg));border:1.5px solid color-mix(in srgb,var(--blue) 40%,var(--line));margin-top:14px;min-height:72px}
-.out h3{font-size:20px;margin-bottom:4px}
-.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px}
 ol.show{list-style:none;padding:0;margin:14px 0;display:flex;flex-direction:column;gap:8px}
 .show li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 8px 4px 4px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
 .show li.now{border-color:var(--red);box-shadow:inset 5px 0 0 var(--red)}
@@ -194,7 +191,6 @@ textarea{width:100%;min-height:96px;resize:vertical}
    <div class="mut"><span class="long">Add the people in the room, then tap a name to sit them out. Picks favour whoever has played least tonight.</span><span class="short">Tap a name to sit someone out.</span></div>
    <div class="chips" id="chips"></div>
    <form class="add" id="addF"><label for="addN" class="mut" style="position:absolute;left:-9999px">Add player</label><input id="addN" placeholder="Add a player" autocomplete="off"><button>Add</button></form>
-   <div class="out" id="out"><h3>Who's up</h3><div class="mut">Players for the game on stage show here.</div></div>
   </div>
   <div class="panel">
    <h2 id="rosH" style="scroll-margin-top:16px">Run of show</h2>
@@ -233,7 +229,7 @@ summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-ra
 </style>
 <section class="band lib view-setup">
  <details class="wrap" id="libD" open>
-  <summary><h2>Game library</h2><span class="mut">24 warm-ups, short-form games and long-form structures, each with a coaching note. Tap to open or close.</span></summary>
+  <summary><h2>Game library</h2><span class="mut">24 games: warm-ups, short-form games and long-form structures, each with a coaching note. Tap to open or close.</span></summary>
   <div class="libhead"><div class="filt" id="filt"></div></div>
   <div class="row" style="margin-bottom:14px"><label for="q" style="position:absolute;left:-9999px">Search games</label><input id="q" placeholder="Search games" style="flex:1;max-width:420px"></div>
   <div class="grid" id="grid"></div>
@@ -363,15 +359,14 @@ function autoPick(again){if(!curGame)return;const av=P.filter(p=>p.in),need=need
  const pick=shuf(av).sort((a,b)=>a.c-b.c).slice(0,n);pick.forEach(p=>p.c++);
  picked=pick.map(p=>p.n);teams=null;pickedFor=curGame;saveP();drawP();if(picked.length)renderPick();else outMsg(outDefault);saveNow();updNow();renderUp();
  if(typeof need==="number"&&av.length&&av.length<need)toast(`${curGame} needs ${need} players. Only ${av.length} ${av.length===1?"is":"are"} in.`)}
-const renderPick=()=>outMsg(`<h3>${picked.map(esc).join(", ")}</h3><div class="mut">Up for the next scene. Tap Reset counts to even things out again.</div><div class="row" style="margin-top:10px"><button id="rc">Reset counts</button></div>`);
+const renderPick=()=>{};
 const renderTeams=()=>outMsg(`<h3>${teams.length} teams</h3><div class="teams">${teams.map((t,i)=>`<div><b>Team ${i+1}</b><div>${t.map(esc).join(", ")}</div></div>`).join("")}</div>`);
 const saveP=()=>save("players",P);
 const drawP=()=>{$("chips").innerHTML=P.length?P.map((p,i)=>`<span class="chip${p.in?"":" off"}${picked.includes(p.n)?" picked":""}"><button class="nm" data-t="${i}" aria-pressed="${p.in}" aria-label="${esc(p.n)}, ${p.in?"in":"sitting out"}, played ${p.c}"><b>${esc(p.n)}</b>${p.c?`<small>played ${p.c}</small>`:""}</button><button class="x" data-x="${i}" aria-label="Remove ${esc(p.n)}">✕</button></span>`).join(""):`<div class="empty">No players yet. Add the people in the room.</div>`};
 $("chips").addEventListener("click",e=>{const t=e.target.closest("[data-t]"),x=e.target.closest("[data-x]");if(t){P[t.dataset.t].in=!P[t.dataset.t].in}if(x){const i=+x.dataset.x,pl=P[i],wasPicked=picked.includes(pl.n);P.splice(i,1);if(wasPicked){picked=picked.filter(n=>n!==pl.n);saveNow();updNow();renderUp();if(picked.length)renderPick();else outMsg(outDefault)}
   toast(`Removed ${pl.n}`,"Undo",()=>{P.splice(Math.min(i,P.length),0,pl);if(wasPicked&&!picked.includes(pl.n)){picked.push(pl.n);saveNow();updNow();renderUp();renderPick()}saveP();drawP()})}saveP();drawP()});
 $("addF").addEventListener("submit",e=>{e.preventDefault();const v=$("addN").value.trim();if(!v)return;const ex=P.find(p=>p.n.toLowerCase()===v.toLowerCase());if(ex){toast(`${ex.n} is already on the list`);$("addN").select();return}P.push({n:v,in:true,c:0});saveP();drawP();$("addN").value=""});
-const outMsg=h=>{$("out").innerHTML=h};
-$("out").addEventListener("click",e=>{if(e.target.id==="undo"&&gone){P.splice(Math.min(gone.i,P.length),0,gone.p);saveP();drawP();outMsg(`<h3>${esc(gone.p.n)} is back</h3>`);gone=null;return}if(e.target.id==="rc"){P.forEach(p=>p.c=0);picked=[];teams=null;saveP();drawP();saveNow();updNow();outMsg(`<h3>Counts reset</h3><div class="mut">Everyone starts at zero.</div>`)}});
+const outMsg=()=>{};
 drawP();
 if(picked.length)renderPick();else if(teams&&teams.length)renderTeams();
 
