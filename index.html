@@ -423,11 +423,12 @@ $("newS").onclick=()=>{const d=$("nsD");try{d.showModal()}catch(e){d.setAttribut
 $("nsD").addEventListener("close",()=>{if($("nsD").returnValue!=="go")return;
  if($("nsC").checked)P.forEach(p=>p.c=0);if($("nsI").checked)P.forEach(p=>p.in=true);
  if($("nsT").checked)set.forEach(x=>x.d=false);
- picked=[];teams=null;pickedFor=null;hist=[];$("sHist").textContent="";saveP();drawP();saveSet();drawSet();outMsg(outDefault);if(curGame&&pickedFor!==curGame)autoPick();saveNow();updNow();go("setup");toast("New session started. Set up tonight's players and games.")});
+ picked=[];teams=null;pickedFor=null;hist=[];$("sHist").textContent="";saveP();drawP();saveSet();drawSet();outMsg(outDefault);if(curGame&&pickedFor!==curGame)autoPick();saveNow();updNow();started=false;save("started",false);go("setup");toast("New session started. Set up tonight's players and games.")});
 updNow();
 booted=true;drawCats();
 /* pages */
-const route=()=>{document.body.classList.toggle("setup",location.hash==="#setup")};
+let started=load("started",false)===true;
+const route=()=>{const su=location.hash==="#setup";document.body.classList.toggle("setup",su);if(!su&&set.length&&!started){started=true;save("started",true)}$("startS").textContent=started?"Back to show":"Start the show"};
 const go=page=>{if(location.hash==="#"+page){route();scrollTo(0,0)}else location.hash=page};
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});route();
 $("editS").onclick=()=>go("setup");$("startS").onclick=()=>go("stage");
