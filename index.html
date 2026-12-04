@@ -63,6 +63,8 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .sug .big.pop #sTxt{animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.94);opacity:.2}to{transform:none;opacity:1}}
 .cats{display:flex;flex-wrap:wrap;gap:8px}
+.cats .morec{display:none}
+@media(max-width:600px){.cats .morec{display:inline-block;background:transparent;border-style:dashed;color:#5f4a52}.cats.folded button:not([aria-pressed=true]):not(.morec){display:none}}
 .cats button{background:#fff;color:#1a1218;border-color:#e6d6d0;font-size:15px;padding:6px 14px;border-radius:999px}
 .cats button[aria-pressed=true]{background:#1a1218;color:#fff;border-color:#1a1218}
 .sug .row button:not(.pri){background:#fff;color:#1a1218;border-color:#bfaea8}
@@ -81,9 +83,12 @@ body:not(.setup){padding-bottom:0!important}
 .topr button.pri{background:var(--blue);border-color:var(--blue);font-weight:700}
 .setuphead{padding-bottom:18px}.setuphead h2{font-size:clamp(26px,3vw,34px);color:#fff}.setuphead p{margin:6px 0 0;color:#f3d9de}
 .upnext{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;color:#f3d9de}
-.uq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0}
+.unow,.unext{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0}
+.unow{gap:4px 8px}
+#upNext{margin-left:auto}
+@media(max-width:600px){.upnext{gap:8px 10px}.unow{order:1;flex:1 1 0}#upNext{order:2}.unext{order:3;flex-basis:100%}.uwho{order:4}}
 .ulab{font-size:14px;color:#c9aab2}
-.uq b{color:#fff;font-size:18px;margin-right:12px}
+.unow b{color:#fff;font-size:18px;margin-right:12px;line-height:1.2}
 .uchip{padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:14px;white-space:nowrap}
 .uwho{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;order:3}
 .uwho b{color:#fff;font-size:16px}
@@ -322,7 +327,8 @@ let cat=load("cat","Location"),hist=Array.isArray(NOW.hist)?NOW.hist.slice(0,4):
 const saveNow=()=>save("now",{cur,c:curC,hist,picked,teams,pickedFor});
 let curGame=null,booted=false;
 const catKeys=["Anything",...Object.keys(S)];
-const drawCats=()=>{if(cat==="Game"&&!curGame&&booted)cat="Location";$("cats").innerHTML=(curGame?`<button class="gchip" aria-pressed="${cat==="Game"}" data-c="Game">For ${esc(curGame)}</button>`:"")+catKeys.map(k=>`<button aria-pressed="${k===cat}" data-c="${esc(k)}">${esc(k)}</button>`).join("");$("sCombo").hidden=cat==="Game";$("sBig").classList.toggle("multi",cat==="Game"||cur.includes("\n"))};
+let catsFolded=true;
+const drawCats=()=>{if(cat==="Game"&&!curGame&&booted)cat="Location";$("cats").innerHTML=(curGame?`<button class="gchip" aria-pressed="${cat==="Game"}" data-c="Game">For ${esc(curGame)}</button>`:"")+catKeys.map(k=>`<button aria-pressed="${k===cat}" data-c="${esc(k)}">${esc(k)}</button>`).join("")+`<button class="morec" aria-expanded="${!catsFolded}">${catsFolded?"More categories":"Fewer categories"}</button>`;$("cats").classList.toggle("folded",catsFolded);$("sCombo").hidden=cat==="Game";$("sBig").classList.toggle("multi",cat==="Game"||cur.includes("\n"))};
 const fit=()=>{const b=$("sBig"),t=$("sTxt");t.style.fontSize="";let fs=parseFloat(getComputedStyle(t).fontSize);while(t.offsetHeight>b.clientHeight&&fs>16){fs-=2;t.style.fontSize=fs+"px"}};
 const fitRO=new ResizeObserver(()=>fit());fitRO.observe($("sBig"));
 const catLabel=c=>(cat==="Anything"||cat==="Game"||c==="Full scene setup"||c==="From the audience"||c.startsWith("For "))?c:"";
@@ -338,7 +344,7 @@ const askFor=r=>{const a=r.map(([k,n])=>n>1?`${n} ${ASK[k][2].toLowerCase()}`:AS
 const gameSetup=()=>{const r=RECIPE[curGame];if(r===null)return [`${curGame} · no suggestion needed`,"Jump straight in."];if(!r)return null;return [`${curGame} · ask for ${askFor(r)}`,r.map(([k,n])=>n>1?`${ASK[k][2]}: ${drawN(k,n).join(" · ")}`:`${ASK[k][1]}: ${draw(k)}`).join("\n")]};
 const newSug=()=>{if(cat==="Game"&&curGame){const g=gameSetup();if(g){show(g[0],g[1]);return}}const c=cat==="Anything"?rnd(Object.keys(S)):cat==="Game"?"Location":cat;show(c,draw(c))};
 const gameChanged=name=>{if(name===curGame)return;curGame=name||null;if(!booted){drawCats();return}if(curGame){cat="Game";save("cat",cat);drawCats();newSug();if(pickedFor!==curGame)autoPick()}else{drawCats()}};
-$("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;save("cat",cat);drawCats();newSug()});
+$("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.classList.contains("morec")){catsFolded=!catsFolded;drawCats();return}cat=b.dataset.c;save("cat",cat);catsFolded=true;drawCats();newSug()});
 const sugTap=()=>{sfx("fart");newSug()};$("sGo").onclick=sugTap;$("mSug").onclick=sugTap;
 const low=t=>t.replace(/^(A|An|The) /,m=>m.toLowerCase());
 $("sCombo").onclick=()=>show("Full scene setup",`${draw("Relationship")} at ${low(draw("Location"))}, with ${low(draw("Object"))}`);
@@ -405,7 +411,16 @@ const dragEnd=e=>{if(!dr||e.pointerId!==dr.id)return;cancelAnimationFrame(dr.raf
  setTimeout(()=>{const order=[...$("show").querySelectorAll("li[data-i]")].map(x=>+x.dataset.i);const moved=order.some((v,k)=>v!==k);if(moved){set=order.map(k=>set[k]);saveSet()}drawSet()},160)};
 $("show").addEventListener("pointerup",dragEnd);$("show").addEventListener("pointercancel",dragEnd);
 $("show").addEventListener("keydown",e=>{const g=e.target.closest(".grip");if(!g||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();const i=+g.dataset.grip,t=e.key==="ArrowUp"?i-1:i+1;if(t<0||t>=set.length)return;moveTo(i,t);const ng=$("show").querySelector(`[data-grip="${t}"]`);if(ng)ng.focus()});
-const nextGame=()=>{const s=set.find(x=>!x.d);if(!s){if(set.length)toast("Every game in the set is done");else toast("The set is empty","Browse games",browse);return}s.d=true;sfx("horn");saveSet();drawSet()};
+const nextGame=()=>{const s=set.find(x=>!x.d);if(!s){if(set.length)toast("Every game in the set is done");else toast("The set is empty","Browse games",browse);return}
+ const snap=JSON.stringify({set,P,picked,pickedFor,teams,cur,curC,hist,cat});
+ s.d=true;sfx("horn");saveSet();drawSet();
+ const nx=set.find(x=>!x.d);
+ toast(nx?`${nx.n} is on stage`:"That was the last game",`Undo`,()=>{const o=JSON.parse(snap);
+  set=o.set;P.length=0;o.P.forEach(x=>P.push(x));picked=o.picked;pickedFor=o.pickedFor;teams=o.teams;
+  saveSet();saveP();drawSet();drawP();
+  cur=o.cur;curC=o.curC;hist=o.hist;cat=o.cat;save("cat",cat);drawCats();
+  $("sMain").textContent=cur;$("sCat").textContent=catLabel(curC);$("sHist").textContent=histTxt();$("sBig").classList.toggle("multi",cur.includes("\n"));fit();
+  if(picked.length)renderPick();else outMsg(outDefault);saveNow();updNow();renderUp()})};
 $("clrDone").onclick=()=>{set=set.filter(s=>!s.d);saveSet();drawSet()};
 $("clrAll").onclick=()=>{if($("clrAll").dataset.sure){set=[];saveSet();drawSet();delete $("clrAll").dataset.sure;$("clrAll").textContent="Empty the set"}else{$("clrAll").dataset.sure=1;$("clrAll").textContent="Tap again to empty";setTimeout(()=>{delete $("clrAll").dataset.sure;$("clrAll").textContent="Empty the set"},2500)}};
 drawSet();
@@ -426,7 +441,7 @@ function renderUp(){const el=$("upnext");if(!el)return;const now=set.findIndex(x
  const rest=set.slice(now+1).filter(x=>!x.d),few=rest.slice(0,3);
  const inN=P.filter(p=>p.in).length,ev=pickedFor===curGame&&typeof needFor(curGame)!=="number"&&picked.length>0&&picked.length===inN;
  const who=!P.length?`<div class="uwho"><span class="ulab">Who's up</span><span>No players yet. Use Edit session to add them.</span></div>`:pickedFor===curGame&&picked.length?`<div class="uwho"><span class="ulab">Who's up</span>${ev?`<b>Everyone</b><span class="umore">(${picked.length})</span>`:picked.map(n=>`<span class="pchip">${esc(n)}</span>`).join("")}<button id="upRepick">Pick again</button></div>`:`<div class="uwho"><span class="ulab">Who's up</span><button id="upRepick">Pick players</button></div>`;
- el.innerHTML=`<div class="uq"><span class="ulab">Now</span><b>${esc(set[now].n)}</b>${few.length?`<span class="ulab">Up next</span>${few.map(x=>`<span class="uchip">${esc(x.n)}</span>`).join("")}${rest.length>3?`<span class="umore">+${rest.length-3} more</span>`:""}`:`<span class="umore">Last game in the set</span>`}</div><button class="pri" id="upNext">Next game</button>`;el.insertAdjacentHTML("beforeend",who)}
+ el.innerHTML=`<div class="unow"><span class="ulab">Now</span><b>${esc(set[now].n)}</b></div><div class="unext">${few.length?`<span class="ulab">Up next</span>${few.map(x=>`<span class="uchip">${esc(x.n)}</span>`).join("")}${rest.length>3?`<span class="umore">+${rest.length-3} more</span>`:""}`:`<span class="umore">Last game in the set</span>`}</div><button class="pri" id="upNext">Next game</button>`;el.insertAdjacentHTML("beforeend",who)}
 function syncAdd(){for(const b of document.querySelectorAll("#grid .addb")){const n=b.dataset.add,inSet=set.some(x=>x.n===n);b.classList.toggle("rm",inSet);b.setAttribute("aria-label",`${inSet?"Remove":"Add"} ${n} ${inSet?"from":"to"} the set`);b.innerHTML=inSet?'<span class="long">Remove from set</span><span class="short">Remove</span>':'<span class="long">Add to set</span><span class="short">Add</span>'}}
 $("grid").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const n=b.dataset.add;if(set.some(x=>x.n===n))removeGame(n);else addGame(n)});
 drawF();drawLib();
