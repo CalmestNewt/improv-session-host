@@ -83,6 +83,10 @@ body:not(.setup){padding-bottom:0!important}
 .ulab{font-size:14px;color:#c9aab2}
 .uq b{color:#fff;font-size:18px;margin-right:12px}
 .uchip{padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:14px;white-space:nowrap}
+.uwho{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;order:3}
+.uwho b{color:#fff;font-size:16px}
+.pchip{padding:3px 11px;border-radius:999px;background:#fff8e8;color:#1a1218;font-size:15px;font-weight:500;white-space:nowrap}
+.uwho button{padding:6px 14px;font-size:15px}
 .umore{font-size:14px;color:#c9aab2;white-space:nowrap}
 .upnext button{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.35);flex:none}
 .upnext button.pri{background:var(--blue);border-color:var(--blue);font-weight:700}
@@ -280,6 +284,7 @@ const L=[
  ["Armando","Long-form","5-8 players",12.5,"A monologist tells a true story inspired by the suggestion. The cast plays scenes drawn from it, and the monologist returns with new stories between runs.","Pull ideas from the story's details, not a retelling of it."]
 ];
 const mins=m=>m%1?`${Math.floor(m)}½`:`${m}`;
+const NEED={"Zip Zap Zop": "all", "Word at a Time": "all", "Yes, And": "all", "Pass the Clap": "all", "Mind Meld": "all", "Sound and Movement": "all", "Three Line Scenes": "all", "Count to Twenty": "all", "Mirror": "all", "Gift Giving": "all", "Freeze Tag": "all", "Questions Only": "all", "Party Quirks": 4, "Alphabet Scene": 2, "Expert Panel": 3, "Emotional Rollercoaster": 2, "Sit, Stand, Lie": 3, "Genre Replay": 2, "Half-Life": 2, "Story, Story, Die": 4, "New Choice": 2, "Slide Show": 4, "Dubbing": 4, "Helping Hands": 3, "Hitchhiker": 4, "Lines from a Hat": 2, "Space Jump": 5, "Last Letter": 2, "Montage": "all", "La Ronde": "all", "Harold": {"max": 8}, "Monoscene": {"max": 8}, "Armando": {"max": 8}};
 const SHORT={"Zip Zap Zop": "Pass zip, zap, zop around the circle, fast.", "Word at a Time": "The circle tells a story one word each.", "Yes, And": "Plan a party where every line builds on the last.", "Pass the Clap": "Pass a shared clap around the circle in sync.", "Mind Meld": "Pairs say words at once until two match.", "Sound and Movement": "Copy a sound and gesture, then change it a little.", "Three Line Scenes": "Set up who, what and where in three lines.", "Count to Twenty": "Count to twenty together, one voice at a time.", "Mirror": "Partners mirror each other's slow movements.", "Gift Giving": "Hand over an invisible gift; the receiver names it.", "Freeze Tag": "Freeze, tap someone out, start a new scene from the pose.", "Party Quirks": "The host guesses each guest's secret quirk.", "Questions Only": "Every line must be a question, or you're out.", "Alphabet Scene": "Each line starts with the next letter of the alphabet.", "Expert Panel": "Made-up experts take audience questions.", "Emotional Rollercoaster": "Switch emotions whenever the host calls one.", "Sit, Stand, Lie": "One sits, one stands, one lies down at all times.", "Genre Replay": "Replay the same scene in different genres.", "Half-Life": "Replay the scene in half the time, again and again.", "Story, Story, Die": "Pick up the story mid-sentence; fumble and you die.", "New Choice": "A caller makes players replace their last line.", "Slide Show": "Players freeze into holiday slides a narrator explains.", "Dubbing": "Two act silently while two others voice them.", "Helping Hands": "Someone else's arms become yours.", "Hitchhiker": "Each new passenger's quirk takes over the car.", "Lines from a Hat": "Pull audience-written lines and justify them.", "Space Jump": "Stack five scenes, then rewind back through them.", "Last Letter": "Start each line with your partner's last letter.", "Montage": "Scenes linked by theme from one suggestion.", "La Ronde": "A chain of two-person scenes that loops back.", "Harold": "Three beats of scenes and group games that connect.", "Monoscene": "One continuous scene with no edits.", "Armando": "True stories from a monologist inspire scenes."};
 const types=["All","Warm-up","Short-form","Long-form"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -292,7 +297,7 @@ const save=(k,v)=>{try{localStorage.setItem("imp."+k,JSON.stringify(v))}catch(e)
 /* suggestions */
 const NOW=load("now",{})||{};
 let cat=load("cat","Location"),hist=Array.isArray(NOW.hist)?NOW.hist.slice(0,4):[],cur=typeof NOW.cur==="string"?NOW.cur:"A laundromat at 3 a.m.",curC=typeof NOW.c==="string"?NOW.c:"Location";
-const saveNow=()=>save("now",{cur,c:curC,hist,picked,teams});
+const saveNow=()=>save("now",{cur,c:curC,hist,picked,teams,pickedFor});
 let curGame=null,booted=false;
 const catKeys=["Anything",...Object.keys(S)];
 const drawCats=()=>{if(cat==="Game"&&!curGame&&booted)cat="Location";$("cats").innerHTML=(curGame?`<button class="gchip" aria-pressed="${cat==="Game"}" data-c="Game">For ${esc(curGame)}</button>`:"")+catKeys.map(k=>`<button aria-pressed="${k===cat}" data-c="${esc(k)}">${esc(k)}</button>`).join("");$("sCombo").hidden=cat==="Game";$("sBig").classList.toggle("multi",cat==="Game"||cur.includes("\n"))};
@@ -310,7 +315,7 @@ const drawN=(c,n)=>{const out=[];let guard=0;while(out.length<n&&guard++<50){con
 const askFor=r=>{const a=r.map(([k,n])=>n>1?`${n} ${ASK[k][2].toLowerCase()}`:ASK[k][0]);return a.length>1?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:a[0]};
 const gameSetup=()=>{const r=RECIPE[curGame];if(r===null)return [`${curGame} · no suggestion needed`,"Jump straight in."];if(!r)return null;return [`${curGame} · ask for ${askFor(r)}`,r.map(([k,n])=>n>1?`${ASK[k][2]}: ${drawN(k,n).join(" · ")}`:`${ASK[k][1]}: ${draw(k)}`).join("\n")]};
 const newSug=()=>{if(cat==="Game"&&curGame){const g=gameSetup();if(g){show(g[0],g[1]);return}}const c=cat==="Anything"?rnd(Object.keys(S)):cat==="Game"?"Location":cat;show(c,draw(c))};
-const gameChanged=name=>{if(name===curGame)return;curGame=name||null;if(!booted){drawCats();return}if(curGame){cat="Game";save("cat",cat);drawCats();newSug()}else{drawCats()}};
+const gameChanged=name=>{if(name===curGame)return;curGame=name||null;if(!booted){drawCats();return}if(curGame){cat="Game";save("cat",cat);drawCats();newSug();if(pickedFor!==curGame)autoPick()}else{drawCats()}};
 $("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;save("cat",cat);drawCats();newSug()});
 $("sGo").onclick=newSug;$("mSug").onclick=newSug;
 const low=t=>t.replace(/^(A|An|The) /,m=>m.toLowerCase());
@@ -321,8 +326,15 @@ drawCats();$("sMain").textContent=cur;$("sCat").textContent=catLabel(curC);$("sH
 let P=load("players",[]);
 if(Array.isArray(P)&&P.map(p=>p.n).join()==="Ana,Ben,Chidi,Dee,Eli,Fran,Gus,Hana"){P=[];save("players",P)}
 if(!Array.isArray(P))P=[];
-let editing=false,gone=null,picked=Array.isArray(NOW.picked)?NOW.picked.filter(n=>P.some(p=>p.n===n)):[],teams=Array.isArray(NOW.teams)?NOW.teams:null;
+let pickedFor=typeof NOW.pickedFor==="string"?NOW.pickedFor:null,editing=false,gone=null,picked=Array.isArray(NOW.picked)?NOW.picked.filter(n=>P.some(p=>p.n===n)):[],teams=Array.isArray(NOW.teams)?NOW.teams:null;
 const outDefault=`<h3>Who's up</h3><div class="mut">Pick players or split teams and they show here.</div>`;
+const needFor=n=>NEED[n]===undefined?"all":NEED[n];
+function autoPick(again){if(!curGame)return;const av=P.filter(p=>p.in),need=needFor(curGame);
+ if(again&&pickedFor===curGame)P.forEach(p=>{if(picked.includes(p.n)&&p.c>0)p.c--});
+ const n=need==="all"?av.length:typeof need==="object"?Math.min(av.length,need.max):need;
+ const pick=shuf(av).sort((a,b)=>a.c-b.c).slice(0,n);pick.forEach(p=>p.c++);
+ picked=pick.map(p=>p.n);teams=null;pickedFor=curGame;saveP();drawP();if(picked.length)renderPick();else outMsg(outDefault);saveNow();updNow();renderUp();
+ if(typeof need==="number"&&av.length&&av.length<need)toast(`${curGame} needs ${need} players. Only ${av.length} ${av.length===1?"is":"are"} in.`)}
 const renderPick=()=>outMsg(`<h3>${picked.map(esc).join(", ")}</h3><div class="mut">Up for the next scene. Tap Reset counts to even things out again.</div><div class="row" style="margin-top:10px"><button id="rc">Reset counts</button></div>`);
 const renderTeams=()=>outMsg(`<h3>${teams.length} teams</h3><div class="teams">${teams.map((t,i)=>`<div><b>Team ${i+1}</b><div>${t.map(esc).join(", ")}</div></div>`).join("")}</div>`);
 const saveP=()=>save("players",P);
@@ -332,9 +344,9 @@ $("editP").onclick=()=>{editing=!editing;$("editP").textContent=editing?"Done":"
 $("addF").addEventListener("submit",e=>{e.preventDefault();const v=$("addN").value.trim();if(!v)return;const ex=P.find(p=>p.n.toLowerCase()===v.toLowerCase());if(ex){toast(`${ex.n} is already on the list`);$("addN").select();return}P.push({n:v,in:true,c:0});saveP();drawP();$("addN").value=""});
 const outMsg=h=>{$("out").innerHTML=h};
 document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{const n=+b.dataset.pick,av=P.filter(p=>p.in);if(av.length<n){outMsg(`<h3>Not enough players</h3><div class="mut">Need ${n}, only ${av.length} in. Bring someone back or add a player.</div>`);return}
- const pick=shuf(av).sort((a,b)=>a.c-b.c).slice(0,n);pick.forEach(p=>p.c++);picked=pick.map(p=>p.n);teams=null;saveP();drawP();renderPick();saveNow();updNow()});
+ const pick=shuf(av).sort((a,b)=>a.c-b.c).slice(0,n);pick.forEach(p=>p.c++);picked=pick.map(p=>p.n);teams=null;pickedFor=curGame;saveP();drawP();renderPick();saveNow();updNow();renderUp()});
 $("split").onclick=()=>{const k=+$("nTeams").value,av=shuf(P.filter(p=>p.in));if(av.length<k){outMsg(`<h3>Not enough players</h3><div class="mut">Need at least ${k}.</div>`);return}
- const T=Array.from({length:k},()=>[]);av.forEach((p,i)=>T[i%k].push(p.n));teams=T;picked=[];drawP();renderTeams();saveNow();updNow()};
+ const T=Array.from({length:k},()=>[]);av.forEach((p,i)=>T[i%k].push(p.n));teams=T;picked=[];pickedFor=curGame;drawP();renderTeams();saveNow();updNow();renderUp()};
 $("out").addEventListener("click",e=>{if(e.target.id==="undo"&&gone){P.splice(Math.min(gone.i,P.length),0,gone.p);saveP();drawP();outMsg(`<h3>${esc(gone.p.n)} is back</h3>`);gone=null;return}if(e.target.id==="rc"){P.forEach(p=>p.c=0);picked=[];teams=null;saveP();drawP();saveNow();updNow();outMsg(`<h3>Counts reset</h3><div class="mut">Everyone starts at zero.</div>`)}});
 drawP();
 if(picked.length)renderPick();else if(teams&&teams.length)renderTeams();
@@ -390,10 +402,12 @@ $("q").addEventListener("input",drawLib);
 const addGame=n=>{set.push({n,d:false});saveSet();drawSet();toast(`Added ${n} to the set (${set.length} game${set.length===1?"":"s"})`,"View set",()=>$("rosH").scrollIntoView({behavior:"smooth",block:"start"}))};
 const removeGame=n=>{const before=set.slice();set=set.filter(x=>x.n!==n);saveSet();drawSet();toast(`Removed ${n} from the set`,"Undo",()=>{set=before;saveSet();drawSet()})};
 function renderUp(){const el=$("upnext");if(!el)return;const now=set.findIndex(x=>!x.d);
- if(!set.length){el.innerHTML=`<span>No games in the run of show yet.</span><button data-go="setup">Set up the session</button>`;return}
- if(now<0){el.innerHTML=`<span>All ${set.length} game${set.length===1?"":"s"} done.</span><button data-go="setup">Edit session</button>`;return}
+ if(!set.length){el.innerHTML=`<span>No games in the run of show yet. Use Edit session to add some.</span>`;return}
+ if(now<0){el.innerHTML=`<span>All ${set.length} game${set.length===1?"":"s"} done.</span>`;return}
  const rest=set.slice(now+1).filter(x=>!x.d),few=rest.slice(0,3);
- el.innerHTML=`<div class="uq"><span class="ulab">Now</span><b>${esc(set[now].n)}</b>${few.length?`<span class="ulab">Up next</span>${few.map(x=>`<span class="uchip">${esc(x.n)}</span>`).join("")}${rest.length>3?`<span class="umore">+${rest.length-3} more</span>`:""}`:`<span class="umore">Last game in the set</span>`}</div><button class="pri" id="upNext">Next game</button>`}
+ const inN=P.filter(p=>p.in).length,ev=pickedFor===curGame&&typeof needFor(curGame)!=="number"&&picked.length>0&&picked.length===inN;
+ const who=!P.length?`<div class="uwho"><span class="ulab">Who's up</span><span>No players yet. Use Edit session to add them.</span></div>`:pickedFor===curGame&&picked.length?`<div class="uwho"><span class="ulab">Who's up</span>${ev?`<b>Everyone</b><span class="umore">(${picked.length})</span>`:picked.map(n=>`<span class="pchip">${esc(n)}</span>`).join("")}<button id="upRepick">Pick again</button></div>`:`<div class="uwho"><span class="ulab">Who's up</span><button id="upRepick">Pick players</button></div>`;
+ el.innerHTML=`<div class="uq"><span class="ulab">Now</span><b>${esc(set[now].n)}</b>${few.length?`<span class="ulab">Up next</span>${few.map(x=>`<span class="uchip">${esc(x.n)}</span>`).join("")}${rest.length>3?`<span class="umore">+${rest.length-3} more</span>`:""}`:`<span class="umore">Last game in the set</span>`}</div><button class="pri" id="upNext">Next game</button>`;el.insertAdjacentHTML("beforeend",who)}
 function syncAdd(){for(const b of document.querySelectorAll("#grid .addb")){const n=b.dataset.add,inSet=set.some(x=>x.n===n);b.classList.toggle("rm",inSet);b.setAttribute("aria-label",`${inSet?"Remove":"Add"} ${n} ${inSet?"from":"to"} the set`);b.innerHTML=inSet?'<span class="long">Remove from set</span><span class="short">Remove</span>':'<span class="long">Add to set</span><span class="short">Add</span>'}}
 $("grid").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const n=b.dataset.add;if(set.some(x=>x.n===n))removeGame(n);else addGame(n)});
 drawF();drawLib();
@@ -409,7 +423,7 @@ $("newS").onclick=()=>{const d=$("nsD");try{d.showModal()}catch(e){d.setAttribut
 $("nsD").addEventListener("close",()=>{if($("nsD").returnValue!=="go")return;
  if($("nsC").checked)P.forEach(p=>p.c=0);if($("nsI").checked)P.forEach(p=>p.in=true);
  if($("nsT").checked)set.forEach(x=>x.d=false);
- picked=[];teams=null;hist=[];$("sHist").textContent="";saveP();drawP();saveSet();drawSet();outMsg(outDefault);saveNow();updNow();go("setup");toast("New session started. Set up tonight's players and games.")});
+ picked=[];teams=null;pickedFor=null;hist=[];$("sHist").textContent="";saveP();drawP();saveSet();drawSet();outMsg(outDefault);if(curGame&&pickedFor!==curGame)autoPick();saveNow();updNow();go("setup");toast("New session started. Set up tonight's players and games.")});
 updNow();
 booted=true;drawCats();
 /* pages */
@@ -417,7 +431,7 @@ const route=()=>{document.body.classList.toggle("setup",location.hash==="#setup"
 const go=page=>{if(location.hash==="#"+page){route();scrollTo(0,0)}else location.hash=page};
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});route();
 $("editS").onclick=()=>go("setup");$("startS").onclick=()=>go("stage");
-$("upnext").addEventListener("click",e=>{if(e.target.closest("[data-go]"))go("setup");else if(e.target.closest("#upNext"))$("nextG").click()});
+$("upnext").addEventListener("click",e=>{if(e.target.closest("#upNext"))$("nextG").click();else if(e.target.closest("#upRepick"))autoPick(true)});
 /* install and offline */
 let deferred=null,swOK=false;
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;

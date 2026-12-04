@@ -8,7 +8,7 @@ A single-page web app for running improv sessions, rehearsals and classes.
 
 The app has two pages:
 
-- **Stage**: an up-next strip with the game on stage, the next few games in the run of show and a Next game button, above the suggestion card. This is what you use while hosting.
+- **Stage**: an up-next strip with the game on stage, the next few games and a Next game button, plus who's up, above the suggestion card. When a game takes the stage the app picks the right number of players for it (fairly, favouring whoever has played least): everyone for warm-ups, Freeze Tag and long-form (up to 8), and the game's own number for short-form, such as 4 for Party Quirks or 2 for Alphabet Scene. Pick again swaps them.
 - **Session setup**: players, the run of show and the game library. **Edit session** in the header opens it, **Start the show** goes back to the stage, and starting a **New session** lands here. The browser's back button moves between the two.
 
 
