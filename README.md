@@ -16,7 +16,7 @@ The app has two pages:
 - **Setups that fit the game**: when a game from the run of show is on stage, the card switches to a "For [game]" setup with exactly what that game needs (Party Quirks gets a party and three guest quirks, Expert Panel a subject, Emotional Rollercoaster a relationship, a location and five emotions to call, long-form a single word) and says what to ask the audience for. Warm-ups that need nothing say so.
 - **Players**: a roster you can sit people out of, with undo when removing a player. Players are picked automatically for each game (see Stage above).
 - **Run of show**: tonight's set list in order. Ticking a game off puts the next one on stage and brings up its setup; while hosting, use Next game on the stage.
-- **Game library**: 26 warm-ups, short-form games and long-form structures, each with rules, player count, a suggested length and a side-coaching tip. Searchable and filterable.
+- **Game library**: 24 warm-ups, short-form games and long-form structures, each with rules, player count, a suggested length and a side-coaching tip. Searchable and filterable.
 
 **Sound effects**: a cheering crowd for New session, a clown horn for Next game, a slide-whistle "whoops" for Edit session and a fart for New suggestion. They're generated in the browser (no audio files, so they work offline), and the speaker button in the header mutes them; the choice is remembered.
 
